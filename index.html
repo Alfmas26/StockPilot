@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+
+<!-- ═══ PWA META ═══════════════════════════════════════════════════ -->
+<!-- Standard PWA manifest link -->
+<link rel="manifest" href="manifest.json"/>
+
+<!-- Theme colours for browser chrome -->
+<meta name="theme-color" content="#4f8eff"/>
+<meta name="msapplication-TileColor" content="#080c12"/>
+<meta name="msapplication-TileImage" content="icon-192.png"/>
+
+<!-- iOS / iPadOS PWA support -->
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="StockPilot"/>
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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"/>
+<link rel="apple-touch-startup-image" href="data:image/png;base64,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"/>
+
+<!-- Standard favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABNklEQVR4nO2XvQ3CMBCFnyOKIEEDHQzAKJTQUcIKYQAKBoAZKOmgZBSGgIZIpAsNQbFzvhz4p+I1Sc6K3ufz+WQrWJT2BqVt7BcV+V1R8UbQt3EbiPYR0ry47prB8Up9AKKbv6U48+n25mx+XhzY8U4oY4k5ACShUi8xB4DEDPiavVQNgNj6A3gDOGX6c3Zciv5T5i74pQgrU1PzfftuCLoEpwwoR3wmnAFss6/LBpFO1nQndNF8T0NVNXHZDLV4awbM4qLG6ubVk3qnxBYhV1w28zaJM8CtrWTdpfKyC6SzFwNQ6XUx+QqAW1uzuMxxZ4DnQ9YFfZk3ALp9vUJDpd0KUDeNYQ4QfQAIdyoyewAAJLYbSwwV+V0FP5YD9Mw1AA4ilKrMJ2YgprkGEAuCvZzWFet6/gJ7RXe3JrukrwAAAABJRU5ErkJggg=="/>
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR4nGNkQAIcPEL/GXCAHzf7sIozEtKITzMDAwMDCzLHvekthoKN4Qvxmc3ABLMdm2ZiABNZugavARsKUWkGBgaG/1LxeA1ghAXi98/4A5HxGfbYIMoLAf0MDP4rsbuEiRjbYQCbIVi9ENAPCYeAftyG7awTRrgApgkbTQig5AViUyPM9h9f3jESlZlwAbgBMECsQT++vIPrAwDAhjbC+EVq3gAAAABJRU5ErkJggg=="/>
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="StockPilot — AI Stock Dashboard"/>
+<meta property="og:description" content="Live stocks, AI assistant, candlestick charts, paper trading in GBP"/>
+<meta property="og:image" content="icon-512.png"/>
+
+<!-- SEO -->
+<meta name="description" content="StockPilot: live stock market data, AI trading assistant, 5000+ stocks, paper trading in GBP with 50-lesson trading academy."/>
+<meta name="keywords" content="stock market, trading, AI, stocks, portfolio, paper trading"/>
+<meta name="author" content="StockPilot"/>
+<!-- ═══════════════════════════════════════════════════════════════ -->
+
+<title>StockPilot</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font-family:'DM Sans',sans-serif}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+:root{
+  --bg:#080c12;--bg2:#0d1320;--sf:#131c2d;--sf2:#19253e;
+  --b1:rgba(255,255,255,.08);--b2:rgba(255,255,255,.14);
+  --tx:#eef2ff;--tx2:#8a9bc4;--tx3:#3d4f70;
+  --grn:#00e5a0;--grn2:rgba(0,229,160,.12);
+  --red:#ff4d6d;--red2:rgba(255,77,109,.12);
+  --amb:#f5c542;--amb2:rgba(245,197,66,.12);
+  --ac:#4f8eff;--ac2:rgba(79,142,255,.15);
+  --nh:62px;--hh:52px;
+}
+[data-lt]{--bg:#f0f4ff;--bg2:#e4eaf7;--sf:#fff;--sf2:#edf1fc;--b1:rgba(0,0,0,.07);--b2:rgba(0,0,0,.13);--tx:#0d1320;--tx2:#4a5a7a;--tx3:#9aaac8}
+[data-ac=g]{--ac:#00e5a0;--ac2:rgba(0,229,160,.15)}
+[data-ac=r]{--ac:#ff4d6d;--ac2:rgba(255,77,109,.15)}
+[data-ac=a]{--ac:#f5c542;--ac2:rgba(245,197,66,.15)}
+[data-ac=p]{--ac:#a78bfa;--ac2:rgba(167,139,250,.15)}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* LOGIN */
+#lscr{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;overflow-y:auto}
+#lscr.gone{display:none}
+.llogo{width:64px;height:64px;border-radius:18px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px;box-shadow:0 0 40px var(--ac2)}
+.ltit{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.lsub{font-size:13px;color:var(--tx2);margin-bottom:28px}
+.lgrp{width:100%;margin-bottom:12px}
+.llbl{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em;display:block;margin-bottom:5px}
+.linp{width:100%;background:var(--sf);border:1.5px solid var(--b2);border-radius:12px;padding:13px 16px;font-size:15px;color:var(--tx);outline:none;transition:border .2s;-webkit-appearance:none}
+.linp:focus{border-color:var(--ac)}
+.linp::placeholder{color:var(--tx3)}
+.lbtn2{width:100%;padding:15px;border-radius:13px;background:var(--ac);border:none;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:all .15s}
+.lbtn2:active{transform:scale(.97)}
+.lerr{font-size:12px;color:var(--red);text-align:center;min-height:18px;margin-top:8px}
+
+/* APP */
+#app{display:flex;flex-direction:column;height:100dvh;height:100vh;overflow:hidden}
+#hdr{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:var(--hh);background:var(--bg);border-bottom:1px solid var(--b1);flex-shrink:0;z-index:20}
+.logo{display:flex;align-items:center;gap:7px}
+.lico{width:28px;height:28px;border-radius:8px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:14px}
+.lnm{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.03em}
+.hrr{display:flex;align-items:center;gap:7px}
+.lpil{display:flex;align-items:center;gap:5px;background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);border-radius:20px;padding:4px 10px;font-size:10px;font-family:'DM Mono',monospace;color:var(--grn)}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--grn);animation:pulse 1.4s infinite}
+.ibt{width:34px;height:34px;border-radius:9px;background:var(--sf);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .15s}
+.ibt:active{background:var(--sf2);transform:scale(.92)}
+/* ticker */
+#tkr{overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--b1);padding:6px 0;flex-shrink:0}
+.ttrk{display:flex;gap:28px;animation:tkranim 55s linear infinite;white-space:nowrap;width:fit-content}
+.ti{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-family:'DM Mono',monospace}
+/* pages */
+#pages{flex:1;overflow:hidden;position:relative}
+.pg{position:absolute;inset:0;overflow-y:scroll;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:12px 14px calc(var(--nh)+16px);display:none;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}
+.pg.act{display:flex}
+/* nav */
+#nav{position:absolute;bottom:0;left:0;right:0;height:var(--nh);background:rgba(8,12,18,.97);border-top:1px solid var(--b2);display:flex;align-items:center;padding:0 2px;backdrop-filter:blur(20px);z-index:30}
+[data-lt] #nav{background:rgba(240,244,255,.97)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;cursor:pointer;border-radius:10px;border:none;background:none;min-width:0;transition:all .12s}
+.ni:active{background:var(--sf)}
+.nico{font-size:16px;line-height:1;transition:transform .15s}
+.nlbl{font-size:8px;font-weight:600;color:var(--tx3);letter-spacing:.01em;white-space:nowrap}
+.ni.act .nlbl{color:var(--ac)}
+.ni.act .nico{transform:scale(1.15)}
+.ndot{width:4px;height:4px;border-radius:50%;background:var(--ac);margin-top:1px;opacity:0;transition:opacity .2s}
+.ni.act .ndot{opacity:1}
+
+/* FLOATING VOICE BUTTON — styled nicely */
+#fv{position:fixed;bottom:calc(var(--nh)+12px);right:14px;display:none;flex-direction:column;align-items:center;gap:4px;cursor:pointer;z-index:25}
+#fv-btn{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,var(--ac),#7b5fff);border:none;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px var(--ac2);transition:all .2s}
+#fv-btn:active{transform:scale(.88)}
+#fv.lis #fv-btn{background:linear-gradient(135deg,var(--red),#ff8c42);animation:vpulse 1s infinite}
+#fv-lbl{font-size:9px;font-weight:600;color:var(--tx2);letter-spacing:.04em;font-family:'DM Mono',monospace}
+
+/* cards */
+.card{background:var(--sf);border-radius:16px;border:1px solid var(--b1);padding:14px 15px}
+.csm{background:var(--sf);border-radius:13px;border:1px solid var(--b1);padding:12px 13px}
+.clbl{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em;margin-bottom:8px}
+.sc{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--sf);border-radius:14px;border:1px solid var(--b1);cursor:pointer;transition:all .12s}
+.sc:active{background:var(--sf2);transform:scale(.98)}
+.si{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'DM Mono',monospace;flex-shrink:0}
+.sinfo{flex:1;min-width:0}
+.ssym{font-size:13.5px;font-weight:600}
+.snm{font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.srt{text-align:right;flex-shrink:0}
+.spr{font-size:13.5px;font-weight:600;font-family:'DM Mono',monospace}
+.sch{font-size:11px;font-family:'DM Mono',monospace;margin-top:1px}
+.hero{background:var(--sf);border-radius:20px;border:1px solid var(--b1);padding:16px 16px 12px}
+.hsym{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.hprc{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em;text-align:right}
+.rrow{display:flex;gap:5px;margin-bottom:10px}
+.rb{flex:1;padding:5px 0;border-radius:8px;border:none;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;transition:all .15s;font-weight:500}
+.s22{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbox{background:var(--sf);border-radius:13px;border:1px solid var(--b1);padding:11px 12px}
+.sl{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.07em;margin-bottom:4px}
+.sv{font-size:14px;font-weight:600;font-family:'DM Mono',monospace}
+.rsitr{height:7px;background:var(--sf2);border-radius:4px;overflow:hidden;margin:5px 0 3px}
+.rsifl{height:100%;background:linear-gradient(90deg,var(--grn),var(--amb),var(--red));border-radius:4px;transition:width .5s}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:100px;font-weight:600;font-family:'DM Mono',monospace;letter-spacing:.04em;border:1px solid transparent}
+.bsm{font-size:10.5px;padding:3px 9px}
+.blg{font-size:12.5px;padding:6px 14px}
+.disc{background:rgba(245,197,66,.06);border:1px solid rgba(245,197,66,.2);border-radius:12px;padding:10px 13px;font-size:11px;color:rgba(245,197,66,.8);line-height:1.55;display:flex;gap:8px}
+.mscr{display:flex;gap:9px;overflow-x:auto;padding-bottom:2px}
+.mchp{background:var(--sf);border:1px solid var(--b1);border-radius:13px;padding:11px 12px;flex-shrink:0;width:120px;cursor:pointer;transition:all .15s}
+.mchp:active{background:var(--sf2);transform:scale(.97)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:50px 20px;color:var(--tx3);text-align:center}
+
+/* AI CHAT — fullscreen with toggle */
+#pg-ai{padding:0;gap:0}
+#ai-wrap{display:flex;flex-direction:column;height:100%}
+#ai-head{flex-shrink:0;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between}
+#chatscr{flex:1;overflow-y:scroll;-webkit-overflow-scrolling:touch;padding:10px 14px 12px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}
+.bu{align-self:flex-end;background:var(--ac);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 13px;font-size:13px;line-height:1.6;max-width:88%;word-break:break-word}
+.ba{align-self:flex-start;background:var(--sf2);color:var(--tx);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:13px;line-height:1.6;max-width:88%;word-break:break-word;border:1px solid var(--b1)}
+.tdots{display:flex;gap:5px;padding:10px 14px;background:var(--sf2);border-radius:16px;width:fit-content;align-self:flex-start}
+.tdots span{width:6px;height:6px;border-radius:50%;background:var(--tx3);display:inline-block}
+/* Chat input bar — hidden in fullscreen mode */
+#chatbar{flex-shrink:0;background:var(--bg);border-top:1px solid var(--b2);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+#chatbar.hidden{display:none}
+.sgrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:7px}
+.sg{font-size:11px;padding:4px 11px;border-radius:100px;background:var(--sf2);border:1px solid var(--b2);color:var(--tx2);cursor:pointer;white-space:nowrap;flex-shrink:0}
+.sg:active{border-color:var(--ac);color:var(--tx)}
+.inrow{display:flex;gap:8px;align-items:flex-end}
+#mbox{flex:1;background:var(--sf);border:1.5px solid var(--b2);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--tx);outline:none;resize:none;line-height:1.4;min-height:44px;max-height:120px;overflow-y:auto;transition:border .2s;-webkit-appearance:none}
+#mbox:focus{border-color:var(--ac);background:var(--sf2)}
+#mbox::placeholder{color:var(--tx3)}
+#sbtn{width:44px;height:44px;min-width:44px;border-radius:12px;background:var(--ac);border:none;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+#sbtn:disabled{opacity:.38;cursor:default}
+#sbtn:not(:disabled):active{transform:scale(.9)}
+.vcb{width:44px;height:44px;min-width:44px;border-radius:12px;background:var(--sf2);border:1px solid var(--b2);color:var(--tx2);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+/* fullscreen toggle button */
+.fsBtn{padding:5px 10px;border-radius:8px;background:var(--sf2);border:1px solid var(--b2);color:var(--tx2);font-size:11px;cursor:pointer;font-family:'DM Mono',monospace}
+
+/* TOASTS */
+#nstk{position:fixed;top:calc(var(--hh)+44px);left:10px;right:10px;z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;pointer-events:all;animation:nsl .3s ease;touch-action:pan-y}
+.tico{font-size:20px;flex-shrink:0}
+.tcon{flex:1}
+.tttl{font-size:13px;font-weight:600}
+.tbdy{font-size:11.5px;color:var(--tx2);margin-top:1px}
+.tdis{font-size:16px;color:var(--tx3);padding:4px;flex-shrink:0}
+
+/* SETTINGS */
+.stit{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.09em;padding:0 2px 6px}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--sf);border-radius:12px;border:1px solid var(--b1);margin-bottom:6px}
+.srow.tap{cursor:pointer}
+.srow.tap:active{background:var(--sf2)}
+.srl{display:flex;align-items:center;gap:10px}
+.sico{width:32px;height:32px;border-radius:9px;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.slbl{font-size:14px;font-weight:500}
+.ssub{font-size:11px;color:var(--tx3);margin-top:1px}
+.tog{width:46px;height:26px;border-radius:13px;position:relative;cursor:pointer;border:none;flex-shrink:0;transition:background .25s;outline:none}
+.tog.on{background:var(--ac)}.tog.off{background:var(--tx3)}
+.tthm{width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
+.tog.on .tthm{transform:translateX(20px)}
+.swts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.swt{width:34px;height:34px;border-radius:10px;cursor:pointer;border:2.5px solid transparent;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:13px}
+.swt.act{border-color:white;transform:scale(1.1)}
+/* profile avatars */
+.pawrap{position:relative;width:72px;height:72px;margin:0 auto 12px;cursor:pointer}
+.pav{width:72px;height:72px;border-radius:50%;background:var(--ac2);border:2.5px solid var(--ac);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.pav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pedit{position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:50%;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:10px;border:2px solid var(--bg);pointer-events:none}
+/* avatar picker grid */
+.avpicker{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.avopt{width:52px;height:52px;border-radius:50%;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:3px solid transparent;transition:all .18s;background:var(--sf2)}
+.avopt:active{transform:scale(.9)}
+.avopt.sel{border-color:var(--ac);transform:scale(1.08)}
+
+/* TRADING */
+.thero{background:linear-gradient(135deg,#0d1f3c,#131c2d);border-radius:20px;border:1px solid var(--b1);padding:20px 18px}
+.tbal{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.tpnl{font-size:13px;font-family:'DM Mono',monospace;margin-top:4px}
+.tbtn2{flex:1;padding:12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;border:none}
+.tbtn2:active{transform:scale(.97)}
+.pcrd{background:var(--sf);border-radius:14px;border:1px solid var(--b1);padding:13px 14px;cursor:pointer}
+.pcrd:active{background:var(--sf2)}
+
+/* MODAL */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(6px)}
+.mbg.open{display:flex}
+.msht{background:var(--bg);border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));width:100%;max-height:85vh;overflow-y:auto;animation:sUp .3s ease}
+.mhnd{width:36px;height:4px;border-radius:2px;background:var(--b2);margin:0 auto 18px}
+.mtit{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:14px}
+.qinp{width:100%;background:var(--sf2);border:1.5px solid var(--b2);border-radius:10px;padding:11px 14px;font-size:16px;color:var(--tx);outline:none;text-align:center;font-family:'DM Mono',monospace;transition:border .2s;margin:8px 0;-webkit-appearance:none}
+.qinp:focus{border-color:var(--ac)}
+.cbtn{width:100%;padding:14px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;border:none;margin-top:6px;transition:all .15s}
+.cbtn:active{transform:scale(.97)}
+.cursel{background:var(--sf2);border:1.5px solid var(--b2);border-radius:10px;padding:9px 12px;font-size:14px;color:var(--tx);outline:none;width:100%;-webkit-appearance:none;cursor:pointer}
+
+/* LEARN */
+.lesscard{background:var(--sf);border-radius:16px;border:1px solid var(--b1);overflow:hidden;cursor:pointer}
+.lesscard:active{transform:scale(.99)}
+.lesshd{padding:13px 14px;display:flex;align-items:center;gap:11px}
+.lessico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.lesstit{font-size:13.5px;font-weight:600}
+.lesssub{font-size:11px;color:var(--tx3);margin-top:2px}
+.lessbdy{padding:0 14px 14px;font-size:13px;color:var(--tx2);line-height:1.65;display:none}
+.lessbdy.open{display:block}
+.lessbdy h4{font-size:13px;font-weight:600;color:var(--tx);margin:10px 0 4px}
+.lessbdy p{margin-bottom:8px}
+.lessbdy ul{padding-left:16px;margin:4px 0 8px}
+.lessbdy li{margin-bottom:4px}
+.prog-bar{height:6px;background:var(--sf2);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;background:var(--ac);border-radius:3px;transition:width .4s}
+/* quiz */
+.quiz-wrap{background:var(--sf2);border-radius:12px;padding:12px 14px;margin-top:10px;border:1px solid var(--b2)}
+.quiz-q{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:10px}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{padding:9px 13px;border-radius:9px;border:1.5px solid var(--b2);background:var(--sf);font-size:13px;color:var(--tx2);cursor:pointer;text-align:left;transition:all .15s}
+.quiz-opt:active{transform:scale(.98)}
+.quiz-opt.correct{background:var(--grn2);border-color:var(--grn);color:var(--grn)}
+.quiz-opt.wrong{background:var(--red2);border-color:var(--red);color:var(--red)}
+.quiz-fb{margin-top:8px;font-size:12px;padding:8px 12px;border-radius:8px}
+
+/* VOICE OVERLAY */
+#vo{position:fixed;inset:0;background:rgba(5,8,15,.93);z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;backdrop-filter:blur(12px)}
+#vo.open{display:flex}
+.vrings{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+.vr{position:absolute;border-radius:50%;border:2px solid var(--red);animation:vring 1.5s infinite ease-out}
+.vr:nth-child(1){width:120px;height:120px;animation-delay:0s}
+.vr:nth-child(2){width:86px;height:86px;animation-delay:.35s}
+.vr:nth-child(3){width:56px;height:56px;animation-delay:.7s}
+.vct{width:46px;height:46px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:22px;z-index:1}
+.vstx{font-size:15px;color:var(--tx2);font-family:'DM Mono',monospace}
+.vttx{font-size:17px;color:var(--tx);text-align:center;max-width:290px;min-height:28px;line-height:1.5;padding:0 10px}
+.vcx{width:48px;height:48px;border-radius:50%;background:var(--sf2);border:1px solid var(--b2);color:var(--tx2);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vcx:active{transform:scale(.9)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes tkranim{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes nsl{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.5)}50%{box-shadow:0 0 0 10px rgba(255,77,109,0)}}
+@keyframes vring{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.22);opacity:0}}
+@keyframes sUp{from{transform:translateY(100%)}to{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="lscr">
+  <div class="llogo">📈</div>
+  <div class="ltit">StockPilot</div>
+  <div class="lsub">Sign in to your dashboard</div>
+  <div class="lgrp"><label class="llbl">USERNAME</label><input class="linp" id="lu" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"/></div>
+  <div class="lgrp"><label class="llbl">PASSWORD</label><input class="linp" id="lp" type="password" placeholder="Password" autocomplete="current-password"/></div>
+  <button class="lbtn2" id="lbtn">Sign In</button>
+  <div class="lerr" id="lerr"></div>
+</div>
+
+<!-- VOICE OVERLAY -->
+<div id="vo">
+  <div class="vrings"><div class="vr"></div><div class="vr"></div><div class="vr"></div><div class="vct">🎙️</div></div>
+  <div class="vstx" id="vstx">Listening…</div>
+  <div class="vttx" id="vttx"></div>
+  <button class="vcx" id="vcx">✕</button>
+</div>
+
+<!-- TOASTS -->
+<div id="nstk"></div>
+
+<!-- FLOAT VOICE — styled nicely with label -->
+<div id="fv">
+  <button id="fv-btn">🎙️</button>
+  <span id="fv-lbl">VOICE</span>
+</div>
+
+<!-- TRADE MODAL -->
+<div class="mbg" id="tmod">
+  <div class="msht">
+    <div class="mhnd"></div>
+    <div class="mtit" id="tmtit">Buy Stock</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b1);margin-bottom:12px">
+      <div><div id="tmsym" style="font-size:16px;font-weight:700"></div><div id="tmnm" style="font-size:12px;color:var(--tx2);margin-top:2px"></div></div>
+      <div style="text-align:right"><div id="tmprc" style="font-size:18px;font-weight:700;font-family:'DM Mono',monospace"></div><div id="tmpct" style="font-size:12px;font-family:'DM Mono',monospace"></div></div>
+    </div>
+    <div style="font-size:12px;color:var(--tx2);margin-bottom:4px">Shares to <span id="tm-verb">buy</span></div>
+    <input class="qinp" id="qinp" type="number" min="1" value="1"/>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);margin:6px 0 2px"><span>Total</span><span id="tmtot" style="font-family:'DM Mono',monospace;font-weight:600;color:var(--tx)"></span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);margin-bottom:12px"><span>Balance</span><span id="tmbal" style="font-family:'DM Mono',monospace;font-weight:600;color:var(--grn)"></span></div>
+    <button class="cbtn" id="tmok">Confirm</button>
+    <button class="cbtn" style="background:var(--sf2);color:var(--tx2);margin-top:0" onclick="closeMod()">Cancel</button>
+  </div>
+</div>
+
+<!-- AVATAR PICKER MODAL -->
+<div class="mbg" id="avmod">
+  <div class="msht">
+    <div class="mhnd"></div>
+    <div class="mtit">Choose Profile Picture</div>
+    <div class="avpicker" id="avpicker"></div>
+    <button class="cbtn" style="background:var(--sf2);color:var(--tx2);margin-top:16px" onclick="document.getElementById('avmod').classList.remove('open')">Cancel</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header id="hdr">
+    <div class="logo"><div class="lico">📈</div><span class="lnm">StockPilot</span></div>
+    <div class="hrr">
+      <div class="lpil"><span class="ldot"></span>LIVE</div>
+      <div class="ibt" id="nbtn">🔔</div>
+    </div>
+  </header>
+  <div id="tkr"><div class="ttrk" id="ttrk"></div></div>
+
+  <div id="pages">
+    <!-- MARKET -->
+    <div class="pg act" id="pg-market">
+      <div style="display:flex;align-items:center;gap:8px;background:var(--sf);border-radius:13px;border:1px solid var(--b1);padding:9px 13px">
+        <span style="font-size:14px;color:var(--tx3)">🔍</span>
+        <input id="srch" style="flex:1;background:none;border:none;outline:none;font-size:14px;color:var(--tx)" placeholder="Search 5,000+ stocks…" autocomplete="off"/>
+      </div>
+      <div style="font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em">TOP MOVERS</div>
+      <div class="mscr" id="movers"></div>
+      <div style="font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em">ALL STOCKS</div>
+      <div id="mlist" style="display:flex;flex-direction:column;gap:7px"></div>
+    </div>
+    <!-- DETAIL -->
+    <div class="pg" id="pg-detail"></div>
+    <!-- WATCHLIST -->
+    <div class="pg" id="pg-watch">
+      <div style="font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em">MY WATCHLIST</div>
+      <div id="wlist" style="display:flex;flex-direction:column;gap:7px"></div>
+    </div>
+    <!-- AI CHAT — fullscreen layout -->
+    <div class="pg" id="pg-ai">
+      <div id="ai-wrap">
+        <div id="ai-head">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;border-radius:50%;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:15px">🤖</div>
+            <div><div style="font-size:13.5px;font-weight:600">StockPilot AI</div><div style="font-size:10px;color:var(--grn);display:flex;align-items:center;gap:4px"><span class="ldot"></span>Ready</div></div>
+          </div>
+          <button class="fsBtn" id="fsBtn" onclick="toggleFS()">⤢ Full Screen</button>
+        </div>
+        <div id="chatscr"></div>
+        <div id="chatbar">
+          <div class="sgrow" id="sgrow"></div>
+          <div class="inrow">
+            <textarea id="mbox" placeholder="Type your question here…" rows="1" autocomplete="off" spellcheck="true"></textarea>
+            <button class="vcb" id="vcbtn">🎙️</button>
+            <button id="sbtn" disabled>↑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- TRADE -->
+    <div class="pg" id="pg-trade">
+      <div class="thero" id="thero"></div>
+      <div style="font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em">OPEN POSITIONS</div>
+      <div id="positions" style="display:flex;flex-direction:column;gap:7px"></div>
+      <div style="font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em">TRADE HISTORY</div>
+      <div id="thist" style="display:flex;flex-direction:column;gap:7px"></div>
+    </div>
+    <!-- LEARN -->
+    <div class="pg" id="pg-learn">
+      <div style="font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em">TRADING ACADEMY</div>
+      <div class="card">
+        <div style="font-size:11px;color:var(--tx3);margin-bottom:4px">YOUR PROGRESS</div>
+        <div id="prog-lbl" style="font-size:14px;font-weight:600;margin-bottom:6px">0 of 50 lessons completed</div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div id="lessons" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <!-- SETTINGS -->
+    <div class="pg" id="pg-settings">
+      <div class="card" id="profcard" style="text-align:center;padding:22px 16px 18px"></div>
+      <div style="margin-bottom:4px"><div class="stit">CURRENCY</div>
+        <select class="cursel" id="cursel" onchange="setCurrency(this.value)">
+          <option value="GBP">🇬🇧 GBP — British Pound (£)</option>
+          <option value="USD">🇺🇸 USD — US Dollar ($)</option>
+          <option value="EUR">🇪🇺 EUR — Euro (€)</option>
+          <option value="JPY">🇯🇵 JPY — Japanese Yen (¥)</option>
+          <option value="CAD">🇨🇦 CAD — Canadian Dollar (C$)</option>
+          <option value="AUD">🇦🇺 AUD — Australian Dollar (A$)</option>
+          <option value="CHF">🇨🇭 CHF — Swiss Franc (Fr)</option>
+          <option value="CNY">🇨🇳 CNY — Chinese Yuan (¥)</option>
+          <option value="INR">🇮🇳 INR — Indian Rupee (₹)</option>
+          <option value="BRL">🇧🇷 BRL — Brazilian Real (R$)</option>
+          <option value="SGD">🇸🇬 SGD — Singapore Dollar (S$)</option>
+          <option value="HKD">🇭🇰 HKD — Hong Kong Dollar (HK$)</option>
+          <option value="ZAR">🇿🇦 ZAR — South African Rand (R)</option>
+          <option value="NZD">🇳🇿 NZD — New Zealand Dollar (NZ$)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:4px"><div class="stit">APPEARANCE</div>
+        <div class="csm" style="margin-bottom:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div><div style="font-size:14px;font-weight:500">Light Mode</div><div style="font-size:11px;color:var(--tx3);margin-top:1px">Toggle light/dark</div></div>
+            <button class="tog off" id="tog-lt"><div class="tthm"></div></button>
+          </div>
+          <div style="font-size:12px;color:var(--tx3);margin-bottom:8px">Accent Colour</div>
+          <div class="swts">
+            <div class="swt act" style="background:#4f8eff" onclick="setAccent('',this)">✓</div>
+            <div class="swt" style="background:#00e5a0" onclick="setAccent('g',this)"></div>
+            <div class="swt" style="background:#ff4d6d" onclick="setAccent('r',this)"></div>
+            <div class="swt" style="background:#f5c542" onclick="setAccent('a',this)"></div>
+            <div class="swt" style="background:#a78bfa" onclick="setAccent('p',this)"></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-bottom:4px"><div class="stit">NOTIFICATIONS</div>
+        <div class="srow"><div class="srl"><div class="sico">📈</div><div><div class="slbl">Price Alerts</div><div class="ssub">Big moves</div></div></div><button class="tog on" id="tog-al"><div class="tthm"></div></button></div>
+        <div class="srow"><div class="srl"><div class="sico">🎯</div><div><div class="slbl">Signal Changes</div><div class="ssub">Buy/Sell/Hold updates</div></div></div><button class="tog on" id="tog-si"><div class="tthm"></div></button></div>
+      </div>
+      <div style="margin-bottom:4px"><div class="stit">ACCOUNT</div>
+        <div class="srow"><div class="srl"><div class="sico">🔴</div><div><div class="slbl">Live Price Feed</div><div class="ssub">Real-time updates</div></div></div><button class="tog on" id="tog-lv"><div class="tthm"></div></button></div>
+        <div class="srow tap" id="rst-port-btn"><div class="srl"><div class="sico">🔄</div><div><div class="slbl">Reset Portfolio</div><div class="ssub">Start fresh with 10,000</div></div></div><span style="color:var(--tx3);font-size:16px">›</span></div>
+        <div class="srow tap" onclick="clearChat()"><div class="srl"><div class="sico">🗑️</div><div><div class="slbl">Clear Chat</div><div class="ssub">Remove AI history</div></div></div><span style="color:var(--tx3);font-size:16px">›</span></div>
+        <div class="srow tap" onclick="doLock()"><div class="srl"><div class="sico">🔒</div><div><div class="slbl">Lock App</div><div class="ssub">Return to login</div></div></div><span style="color:var(--tx3);font-size:16px">›</span></div>
+      </div>
+      <div style="margin-bottom:4px"><div class="stit">ABOUT</div><div class="srow"><div class="srl"><div class="sico">ℹ️</div><div><div class="slbl">StockPilot v7.0</div><div class="ssub">5,000+ stocks · AI · Paper Trading</div></div></div></div></div>
+    </div>
+  </div>
+
+  <nav id="nav">
+    <button class="ni act" data-p="market"><span class="nico">📊</span><span class="nlbl">MARKET</span><span class="ndot"></span></button>
+    <button class="ni" data-p="watch"><span class="nico">⭐</span><span class="nlbl">WATCH</span><span class="ndot"></span></button>
+    <button class="ni" data-p="ai"><span class="nico">🤖</span><span class="nlbl">AI CHAT</span><span class="ndot"></span></button>
+    <button class="ni" data-p="trade"><span class="nico">💷</span><span class="nlbl">TRADE</span><span class="ndot"></span></button>
+    <button class="ni" data-p="learn"><span class="nico">📚</span><span class="nlbl">LEARN</span><span class="ndot"></span></button>
+    <button class="ni" data-p="settings"><span class="nico">⚙️</span><span class="nlbl">SETTINGS</span><span class="ndot"></span></button>
+  </nav>
+</div>
+
+<script>
+'use strict';
+// ═══════════════════ AUTH ═══════════════════
+const ACCOUNTS={
+  'Alfmas26':'SuperDiddles4836',
+  'TestUser1':'12345678'
+};
+let loggedInUser='';
+function tryLogin(){
+  const u=document.getElementById('lu').value.trim();
+  const pw=document.getElementById('lp').value;
+  const err=document.getElementById('lerr');
+  if(!u||!pw){err.textContent='Please enter username and password.';return;}
+  if(ACCOUNTS[u]&&ACCOUNTS[u]===pw){
+    err.textContent='';loggedInUser=u;
+    document.getElementById('lscr').classList.add('gone');
+    document.getElementById('app').style.display='flex';
+    document.getElementById('fv').style.display='flex';
+    toast('buy',`Welcome back, ${u}! 👋`,'Signed in successfully');
+  } else {
+    err.textContent='❌ Wrong username or password.';
+    document.getElementById('lp').value='';document.getElementById('lp').focus();
+  }
+}
+document.getElementById('lbtn').addEventListener('click',tryLogin);
+document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+document.getElementById('lu').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('lp').focus();});
+function doLock(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('fv').style.display='none';
+  document.getElementById('lscr').classList.remove('gone');
+  document.getElementById('lu').value='';document.getElementById('lp').value='';document.getElementById('lerr').textContent='';
+}
+
+// ═══════════════════ CURRENCY ═══════════════════
+const RATES={USD:1,GBP:.79,EUR:.92,JPY:149.5,CAD:1.36,AUD:1.53,CHF:.9,CNY:7.24,INR:83.1,BRL:4.97,SGD:1.34,HKD:7.82,ZAR:18.6,NZD:1.63};
+const CSYMS={USD:'$',GBP:'£',EUR:'€',JPY:'¥',CAD:'C$',AUD:'A$',CHF:'Fr',CNY:'¥',INR:'₹',BRL:'R$',SGD:'S$',HKD:'HK$',ZAR:'R',NZD:'NZ$'};
+let CUR='GBP';
+function toCur(usd){return usd*(RATES[CUR]||1);}
+function fmtC(usd){
+  const v=toCur(usd),sym=CSYMS[CUR]||CUR+' ';
+  if(v>=1e9)return sym+(v/1e9).toFixed(2)+'B';
+  if(v>=1e6)return sym+(v/1e6).toFixed(2)+'M';
+  if(v>=1000)return sym+v.toLocaleString('en',{maximumFractionDigits:2});
+  return sym+(v<10?v.toFixed(3):v.toFixed(2));
+}
+function setCurrency(v){CUR=v;if(activePg==='trade')renderTrade();if(activePg==='market')renderMarket();if(activePg==='detail')renderDetail();toast('info',`Currency: ${v}`,`Prices now in ${CSYMS[v]||v}`);}
+
+// ═══════════════════ SEEDED RANDOM ═══════════════════
+function seeded(s){let st=s>>>0;return()=>{st=(st*1664525+1013904223)>>>0;return st/4294967296;};}
+
+// ═══════════════════ STOCKS (5000+) ═══════════════════
+const REAL={AAPL:{n:'Apple Inc.',s:'Technology',b:189.5},MSFT:{n:'Microsoft Corp.',s:'Technology',b:415.2},GOOGL:{n:'Alphabet Inc.',s:'Technology',b:165.8},META:{n:'Meta Platforms',s:'Technology',b:505.6},NVDA:{n:'NVIDIA Corp.',s:'Semiconductors',b:875.3},AMD:{n:'Adv. Micro Devices',s:'Semiconductors',b:168.9},AMZN:{n:'Amazon.com',s:'E-Commerce',b:198.4},TSLA:{n:'Tesla Inc.',s:'Automotive',b:248.7},NFLX:{n:'Netflix Inc.',s:'Streaming',b:628.4},JPM:{n:'JPMorgan Chase',s:'Finance',b:198.2},BAC:{n:'Bank of America',s:'Finance',b:38.4},V:{n:'Visa Inc.',s:'Finance',b:274.8},MA:{n:'Mastercard',s:'Finance',b:484.2},WMT:{n:'Walmart Inc.',s:'Retail',b:68.9},JNJ:{n:'Johnson & Johnson',s:'Healthcare',b:158.4},PFE:{n:'Pfizer Inc.',s:'Healthcare',b:27.8},XOM:{n:'ExxonMobil',s:'Energy',b:118.4},CVX:{n:'Chevron Corp.',s:'Energy',b:154.2},ORCL:{n:'Oracle Corp.',s:'Technology',b:128.4},CRM:{n:'Salesforce',s:'Technology',b:274.3},ADBE:{n:'Adobe Inc.',s:'Technology',b:468.9},INTC:{n:'Intel Corp.',s:'Technology',b:34.2},QCOM:{n:'Qualcomm',s:'Semiconductors',b:164.5},AVGO:{n:'Broadcom Inc.',s:'Semiconductors',b:1340.2},MU:{n:'Micron Technology',s:'Semiconductors',b:118.6},SHOP:{n:'Shopify Inc.',s:'Retail',b:74.6},F:{n:'Ford Motor Co.',s:'Automotive',b:12.4},GM:{n:'General Motors',s:'Automotive',b:46.8},RIVN:{n:'Rivian Automotive',s:'Automotive',b:14.2},GS:{n:'Goldman Sachs',s:'Finance',b:468.3},MS:{n:'Morgan Stanley',s:'Finance',b:94.6},PYPL:{n:'PayPal Holdings',s:'Finance',b:68.4},SQ:{n:'Block Inc.',s:'Finance',b:74.2},COIN:{n:'Coinbase Global',s:'Crypto',b:224.8},MSTR:{n:'MicroStrategy',s:'Crypto',b:1284.6},SPY:{n:'S&P 500 ETF',s:'ETF',b:524.8},QQQ:{n:'Nasdaq 100 ETF',s:'ETF',b:448.6},GLD:{n:'Gold ETF',s:'ETF',b:218.6},TLT:{n:'20Y Treasury ETF',s:'ETF',b:94.6},BA:{n:'Boeing Co.',s:'Aerospace',b:184.2},LMT:{n:'Lockheed Martin',s:'Aerospace',b:484.6},SNOW:{n:'Snowflake Inc.',s:'Cloud',b:168.4},NOW:{n:'ServiceNow',s:'Cloud',b:784.2},PLTR:{n:'Palantir',s:'Cloud',b:24.6},NET:{n:'Cloudflare',s:'Cloud',b:84.2},MRNA:{n:'Moderna Inc.',s:'Biotech',b:124.8},AMGN:{n:'Amgen Inc.',s:'Biotech',b:284.6},KO:{n:'Coca-Cola',s:'Consumer',b:62.4},PEP:{n:'PepsiCo Inc.',s:'Consumer',b:174.8},MCD:{n:"McDonald's",s:'Consumer',b:284.6},SBUX:{n:'Starbucks',s:'Consumer',b:78.4},DIS:{n:'Walt Disney Co.',s:'Streaming',b:112.4},SPOT:{n:'Spotify Technology',s:'Streaming',b:348.6},RBLX:{n:'Roblox Corp.',s:'Gaming',b:42.6},EA:{n:'Electronic Arts',s:'Gaming',b:128.4},BKNG:{n:'Booking Holdings',s:'Travel',b:3848.6},ABNB:{n:'Airbnb Inc.',s:'Travel',b:148.4},UAL:{n:'United Airlines',s:'Travel',b:54.8},T:{n:'AT&T Inc.',s:'Telecom',b:17.8},VZ:{n:'Verizon',s:'Telecom',b:42.4},TMUS:{n:'T-Mobile US',s:'Telecom',b:168.6},AMT:{n:'American Tower',s:'Real Estate',b:184.6},HD:{n:'Home Depot',s:'Retail',b:384.6},COST:{n:'Costco Wholesale',s:'Retail',b:852.4},TGT:{n:'Target Corp.',s:'Retail',b:148.2},NKE:{n:'Nike Inc.',s:'Consumer',b:96.2},UNH:{n:'UnitedHealth',s:'Healthcare',b:528.4},MRK:{n:'Merck & Co.',s:'Healthcare',b:128.6},ABBV:{n:'AbbVie Inc.',s:'Healthcare',b:174.2},COP:{n:'ConocoPhillips',s:'Energy',b:124.6},IBM:{n:'IBM Corp.',s:'Technology',b:192.7},CSCO:{n:'Cisco Systems',s:'Technology',b:52.4},INTU:{n:'Intuit Inc.',s:'Technology',b:624.8},WDAY:{n:'Workday Inc.',s:'Cloud',b:248.4},DDOG:{n:'Datadog Inc.',s:'Cloud',b:128.6},SNAP:{n:'Snap Inc.',s:'Technology',b:14.8},MARA:{n:'Marathon Digital',s:'Crypto',b:24.6},RIOT:{n:'Riot Platforms',s:'Crypto',b:12.8},IWM:{n:'Russell 2000 ETF',s:'ETF',b:204.8},ARKK:{n:'ARK Innovation ETF',s:'ETF',b:48.4},AXP:{n:'American Express',s:'Finance',b:228.4},WFC:{n:'Wells Fargo',s:'Finance',b:56.2},RTX:{n:'RTX Corp.',s:'Aerospace',b:114.8},PG:{n:'Procter & Gamble',s:'Consumer',b:158.4},CMG:{n:'Chipotle',s:'Consumer',b:3248.6},OXY:{n:'Occidental Petro.',s:'Energy',b:62.4},LRCX:{n:'Lam Research',s:'Semiconductors',b:872.1},TXN:{n:'Texas Instruments',s:'Semiconductors',b:184.6},PANW:{n:'Palo Alto Networks',s:'Technology',b:348.2},MDB:{n:'MongoDB',s:'Cloud',b:384.6},HOOD:{n:'Robinhood Markets',s:'Finance',b:18.4},DAL:{n:'Delta Air Lines',s:'Travel',b:48.6}};
+const SECTS=['Technology','Semiconductors','Finance','Healthcare','Energy','Retail','Automotive','Streaming','Cloud','Crypto','ETF','Aerospace','Consumer','Biotech','Telecom','Gaming','Travel','Real Estate','Mining','Industrial'];
+const PFXS=['Alpha','Beta','Nova','Apex','Zenith','Titan','Atlas','Nexus','Global','Prime','Core','Pacific','Digital','Smart','Eco','Blue','Silver','Gold','Quantum','Cyber','Net','Data','Tech','Bio','Med','Capital','Partners','Ventures','Allied','Advanced','Next','Future','Ultra','Flex','Flow','Stream','Link','Bridge','Hub','Pioneer','Horizon','Scale','Drive','Force','Pulse','Wave'];
+const SFXS=['Inc.','Corp.','Ltd.','Group','Holdings','Technologies','Systems','Solutions','Enterprises','Partners','Capital','Resources','Services','Networks','Labs','Industries'];
+let STOCKS={};
+function buildStocks(){
+  let seed=1000;
+  Object.entries(REAL).forEach(([sym,m])=>{
+    const r=seeded(seed++);r();r();
+    const rsi=+(30+r()*50).toFixed(1),macd=+((r()-.5)*4).toFixed(2);
+    const open=+(m.b*(0.93+r()*.08)).toFixed(2),price=+(open*(0.96+r()*.08)).toFixed(2);
+    STOCKS[sym]={sym,n:m.n,s:m.s,b:m.b,price,open,change:+(price-open).toFixed(2),pct:+((price-open)/open*100).toFixed(2),rsi,macd,signal:rsi>70?'Sell':rsi<35?'Buy':macd>0?'Buy':'Hold',conf:55+Math.floor(r()*35),vol:(r()*80+5).toFixed(1)+'M',cap:((price*(r()*8+.5))/1e3).toFixed(2)+'T',seed:seed-1,watch:['AAPL','NVDA','TSLA','SPY'].includes(sym),candles:genCdls(m.b,30,seed-1)};
+  });
+  const used=new Set(Object.keys(REAL));const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let sc=0,ix=0;
+  while(sc<4900){
+    ix++;const r0=seeded(ix*7+13);const len=2+Math.floor(r0()*3);let sym='';
+    for(let i=0;i<len;i++)sym+=L[Math.floor(r0()*26)];
+    if(used.has(sym))continue;used.add(sym);
+    const r=seeded(ix*31+7);const sec=SECTS[Math.floor(r()*SECTS.length)];
+    const nm=PFXS[Math.floor(r()*PFXS.length)]+' '+SFXS[Math.floor(r()*SFXS.length)];
+    const pr={Technology:[20,800],Semiconductors:[30,1400],Finance:[10,500],Healthcare:[15,600],Energy:[8,200],Retail:[5,400],Automotive:[3,300],Streaming:[8,700],Cloud:[15,900],Crypto:[1,1500],ETF:[20,600],Aerospace:[50,600],Consumer:[10,400],Biotech:[5,500],Telecom:[5,200]}[sec]||[5,300];
+    const base=+(pr[0]+r()*(pr[1]-pr[0])).toFixed(2);r();r();
+    const rsi=+(30+r()*50).toFixed(1),macd=+((r()-.5)*4).toFixed(2);
+    const open=+(base*(0.93+r()*.08)).toFixed(2),price=+(open*(0.96+r()*.08)).toFixed(2);
+    STOCKS[sym]={sym,n:nm,s:sec,b:base,price,open,change:+(price-open).toFixed(2),pct:+((price-open)/open*100).toFixed(2),rsi,macd,signal:rsi>70?'Sell':rsi<35?'Buy':macd>0?'Buy':'Hold',conf:55+Math.floor(r()*35),vol:(r()*20+1).toFixed(1)+'M',cap:((price*(r()*5+.1))/1e3).toFixed(2)+'T',seed:ix*31+7,watch:false,candles:genCdls(base,30,ix*31+7)};
+    sc++;
+  }
+}
+function genCdls(base,n,seed){
+  const r=seeded(seed);let p=base*.9;const trend=(r()-.47)*.0018;
+  return Array.from({length:n},()=>{const v=base*.011,o=p,c=Math.max(o+(r()-.48+trend)*v,base*.3);const wk=r()*v*.5,h=Math.max(o,c)+wk,l=Math.min(o,c)-wk*r();p=c;return{o:+o.toFixed(2),h:+h.toFixed(2),l:+Math.max(l,base*.2).toFixed(2),c:+c.toFixed(2)};});
+}
+
+// ═══════════════════ PORTFOLIO ═══════════════════
+const PORT_START=10000;
+let port={cash:PORT_START,pos:{},hist:[]};
+function portVal(){let v=port.cash;Object.values(port.pos).forEach(p=>{const s=STOCKS[p.sym];if(s)v+=s.price*p.qty;});return v;}
+function portPnL(){return portVal()-PORT_START;}
+
+// RESET PORTFOLIO — fixed: direct assignment + re-render
+document.getElementById('rst-port-btn').addEventListener('click',()=>{
+  if(!confirm('Reset portfolio? All positions and history will be lost.'))return;
+  port.cash=PORT_START;
+  port.pos={};
+  port.hist=[];
+  if(activePg==='trade')renderTrade();
+  toast('info','Portfolio Reset',`Starting fresh with ${fmtC(PORT_START)}`);
+});
+
+// ═══════════════════ HELPERS ═══════════════════
+const fp=p=>p>=1000?p.toLocaleString('en',{maximumFractionDigits:0}):p.toFixed(2);
+const fch=(c,p)=>`${c>=0?'+':''}${c.toFixed(2)} (${p>=0?'+':''}${p.toFixed(2)}%)`;
+const gc=up=>up?'var(--grn)':'var(--red)';
+function mkBadge(sig,conf,sz){
+  const m={Buy:{bg:'var(--grn2)',c:'var(--grn)',i:'▲'},Sell:{bg:'var(--red2)',c:'var(--red)',i:'▼'},Hold:{bg:'var(--amb2)',c:'var(--amb)',i:'◆'}};
+  const b=m[sig]||m.Hold;
+  return `<span class="badge ${sz==='lg'?'blg':'bsm'}" style="background:${b.bg};color:${b.c};border-color:${b.c}33">${b.i} ${sig}${conf?' · '+conf+'%':''}</span>`;
+}
+function mkSpark(cdls,up,W=64,H=26){
+  if(!cdls?.length)return '';
+  const vals=cdls.map(c=>c.c),mn=Math.min(...vals),mx=Math.max(...vals),rng=mx-mn||1;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1))*W},${H-((v-mn)/rng)*H}`).join(' ');
+  const col=up?'#00e5a0':'#ff4d6d';const uid='sp'+Math.random().toString(36).slice(2,6);
+  return `<svg width="${W}" height="${H}" style="overflow:visible;display:block;flex-shrink:0"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity=".25"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#${uid})"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+// CHART — fixed time labels using actual time slots
+function mkChart(sym,range){
+  const s=STOCKS[sym];if(!s)return '';
+  const n=range==='1D'?24:range==='1W'?14:range==='1M'?30:60;
+  const cdls=genCdls(s.b,n,s.seed+(range==='1D'?0:range==='1W'?9999:range==='1M'?19998:29997));
+  const W=360,H=125;
+  const mxH=Math.max(...cdls.map(c=>c.h)),mnL=Math.min(...cdls.map(c=>c.l));
+  const rng=mxH-mnL||1;const yp=v=>((mxH-v)/rng)*H;
+  const gap=1.5,cW=Math.max(2,(W-gap*(cdls.length-1))/cdls.length),step=cW+gap;
+  const grids=[0,.25,.5,.75,1].map(t=>`<line x1="0" y1="${(t*H).toFixed(1)}" x2="${W}" y2="${(t*H).toFixed(1)}" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('');
+  // FIXED TIME LABELS — no future times
+  const now=new Date();
+  let lbls=[];
+  if(range==='1D'){
+    // Show actual market hours 9AM-4PM
+    lbls=['9AM','10AM','11AM','12PM','1PM','2PM','3PM','4PM'];
+    // Trim to 4 evenly spaced
+    lbls=[lbls[0],lbls[2],lbls[4],lbls[7]];
+  } else if(range==='1W'){
+    const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    // Last 7 calendar days ending today
+    lbls=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);return days[d.getDay()];});
+    lbls=[lbls[0],lbls[2],lbls[4],lbls[6]];
+  } else if(range==='1M'){
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    // 4 weeks ending this month
+    lbls=['Week 1','Week 2','Week 3','Week 4'];
+    // Replace with real dates
+    lbls=Array.from({length:4},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-21+i*7);return `${d.getDate()} ${months[d.getMonth()]}`;});
+  } else {
+    // 1Y: last 4 quarters
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    lbls=Array.from({length:4},(_,i)=>{const d=new Date(now);d.setMonth(d.getMonth()-9+i*3);return months[d.getMonth()]+' '+d.getFullYear().toString().slice(2);});
+  }
+  const labEl=lbls.map((l,i)=>`<text x="${((i/(lbls.length-1))*(W-cW)+cW/2).toFixed(1)}" y="${(H+15).toFixed(1)}" text-anchor="middle" fill="rgba(138,155,196,.5)" font-size="8.5" font-family="DM Mono">${l}</text>`).join('');
+  const bars=cdls.map((c,i)=>{
+    const x=i*step,cx=x+cW/2,isUp=c.c>=c.o,col=isUp?'#00e5a0':'#ff4d6d';
+    const bT=Math.min(yp(c.o),yp(c.c)),bB=Math.max(yp(c.o),yp(c.c)),bH=Math.max(1,bB-bT);
+    return `<line x1="${cx.toFixed(1)}" y1="${yp(c.h).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yp(c.l).toFixed(1)}" stroke="${col}" stroke-width="1" opacity=".7"/><rect x="${x.toFixed(1)}" y="${bT.toFixed(1)}" width="${cW.toFixed(1)}" height="${bH.toFixed(1)}" fill="${isUp?'none':col}" fill-opacity="${isUp?0:.85}" stroke="${col}" stroke-width="1" rx=".5"/>`;
+  }).join('');
+  return `<svg width="100%" viewBox="0 0 ${W} ${H+18}" preserveAspectRatio="none" style="height:148px;display:block;overflow:visible">${grids}${bars}${labEl}</svg>`;
+}
+
+// ═══════════════════ TOASTS ═══════════════════
+let nCfg={alerts:true,signals:true},tn=0;
+function toast(type,title,body){
+  const cfg={buy:{bg:'#0a2918',bc:'rgba(0,229,160,.35)',i:'📈',tc:'var(--grn)'},sell:{bg:'#1e0d12',bc:'rgba(255,77,109,.35)',i:'📉',tc:'var(--red)'},info:{bg:'#0d1528',bc:'rgba(79,142,255,.35)',i:'🔔',tc:'var(--ac)'}};
+  const c=cfg[type]||cfg.info;const id='t'+(++tn);
+  const el=document.createElement('div');el.className='toast';el.id=id;
+  el.style.cssText=`background:${c.bg};border:1px solid ${c.bc}`;
+  el.innerHTML=`<span class="tico">${c.i}</span><div class="tcon"><div class="tttl" style="color:${c.tc}">${title}</div><div class="tbdy">${body}</div></div><span class="tdis" onclick="killT('${id}')">✕</span>`;
+  let sx=0,cx2=0,sw=false;
+  const mv=v=>{el.style.transform=`translateX(${v}px)`;el.style.opacity=String(Math.max(0,1-Math.abs(v)/180));};
+  el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sw=true;},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!sw)return;cx2=e.touches[0].clientX-sx;mv(cx2);},{passive:true});
+  el.addEventListener('touchend',()=>{sw=false;Math.abs(cx2)>70?killT(id):(el.style.transform='',el.style.opacity='1');cx2=0;});
+  el.addEventListener('mousedown',e=>{sx=e.clientX;sw=true;});
+  document.addEventListener('mousemove',e=>{if(!sw)return;cx2=e.clientX-sx;mv(cx2);},{once:false});
+  document.addEventListener('mouseup',()=>{if(!sw)return;sw=false;Math.abs(cx2)>70?killT(id):(el.style.transform='',el.style.opacity='1');cx2=0;},{once:true});
+  const stk=document.getElementById('nstk');
+  while(stk.children.length>=4)stk.removeChild(stk.firstChild);
+  stk.appendChild(el);
+  setTimeout(()=>killT(id),5000);
+}
+function killT(id){const el=document.getElementById(id);if(!el)return;el.style.transition='opacity .3s,transform .3s';el.style.opacity='0';el.style.transform='translateX(100%)';setTimeout(()=>el.remove(),320);}
+
+// ═══════════════════ TICKER ═══════════════════
+function renderTicker(){
+  const syms=Object.keys(STOCKS).slice(0,50);
+  document.getElementById('ttrk').innerHTML=[...syms,...syms].map(sym=>{const s=STOCKS[sym];const up=s.pct>=0;return `<span class="ti"><b style="color:var(--tx2)">${s.sym}</b><span>${fmtC(s.price)}</span><span style="color:${gc(up)}">${up?'+':''}${s.pct.toFixed(2)}%</span></span>`;}).join('');
+}
+
+// ═══════════════════ MARKET ═══════════════════
+let activePg='market',selSym='AAPL',crng='1M',srchQ='',visStart=0;
+const PGSZ=40;let filtList=[];
+function renderMarket(){
+  const all=Object.values(STOCKS);
+  filtList=srchQ?all.filter(s=>s.sym.includes(srchQ.toUpperCase())||s.n.toLowerCase().includes(srchQ)):all;
+  const movers=[...all].sort((a,b)=>Math.abs(b.pct)-Math.abs(a.pct)).slice(0,6);
+  document.getElementById('movers').innerHTML=movers.map(s=>{const up=s.pct>=0;return `<div class="mchp" data-sym="${s.sym}"><div style="font-size:12px;font-weight:700;margin-bottom:3px">${s.sym}</div><div style="margin-bottom:4px">${mkSpark(s.candles,up,78,22)}</div><div style="font-size:11px;font-family:'DM Mono',monospace;font-weight:600">${fmtC(s.price)}</div><div style="font-size:10px;color:${gc(up)};font-family:'DM Mono',monospace">${up?'+':''}${s.pct.toFixed(2)}%</div></div>`;}).join('');
+  renderStkList();
+  document.querySelectorAll('.mchp').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.sym)));
+}
+function renderStkList(){
+  const slice=filtList.slice(0,PGSZ+visStart);
+  const ml=document.getElementById('mlist');
+  ml.innerHTML=slice.map(s=>{const up=s.pct>=0;return `<div class="sc" data-sym="${s.sym}"><div class="si" style="background:${up?'var(--grn2)':'var(--red2)'};color:${gc(up)}">${s.sym.slice(0,3)}</div><div class="sinfo"><div class="ssym">${s.sym}</div><div class="snm">${s.n}</div></div><div style="margin:0 5px">${mkSpark(s.candles,up)}</div><div class="srt"><div class="spr">${fmtC(s.price)}</div><div class="sch" style="color:${gc(up)}">${up?'+':''}${s.pct.toFixed(2)}%</div></div></div>`;}).join('');
+  if(filtList.length>slice.length)ml.innerHTML+=`<button onclick="loadMore()" style="width:100%;padding:12px;background:var(--sf2);border:1px solid var(--b1);border-radius:12px;color:var(--tx2);font-size:13px;cursor:pointer">Load more (${filtList.length-slice.length} remaining)</button>`;
+  ml.querySelectorAll('.sc').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.sym)));
+}
+function loadMore(){visStart+=PGSZ;renderStkList();}
+document.getElementById('srch').addEventListener('input',e=>{srchQ=e.target.value.toLowerCase();visStart=0;renderStkList();});
+
+// ═══════════════════ DETAIL ═══════════════════
+function openDetail(sym){selSym=sym;switchPg('detail');renderDetail();}
+function renderDetail(){
+  const s=STOCKS[selSym];if(!s)return;
+  const up=s.pct>=0;const pos=port.pos[selSym];
+  const sTxt={Buy:`RSI ${s.rsi} — oversold, bullish momentum building. 📈`,Sell:`RSI ${s.rsi} — overbought, consider taking profits. 📉`,Hold:`RSI ${s.rsi} neutral. MACD ${s.macd>0?'positive':'negative'} momentum. ⏳`};
+  document.getElementById('pg-detail').innerHTML=`
+    <div style="display:flex;gap:8px">
+      <button id="bk" style="background:var(--sf);border:1px solid var(--b1);border-radius:9px;padding:6px 13px;color:var(--tx2);font-size:13px;cursor:pointer">‹ Back</button>
+      <div style="flex:1"></div>
+      <button id="wb" style="background:${s.watch?'var(--amb2)':'var(--sf)'};border:1px solid ${s.watch?'rgba(245,197,66,.4)':'var(--b1)'};border-radius:9px;padding:6px 13px;font-size:13px;color:${s.watch?'var(--amb)':'var(--tx3)'};cursor:pointer">${s.watch?'⭐ Saved':'☆ Watch'}</button>
+    </div>
+    <div class="hero">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div><div class="hsym">${s.sym}</div><div style="font-size:12px;color:var(--tx2);margin-top:2px">${s.n}</div><div style="margin-top:7px">${mkBadge(s.signal,s.conf,'sm')}</div></div>
+        <div><div class="hprc" id="det-price">${fmtC(s.price)}</div><div id="det-chg" style="font-size:13px;font-family:'DM Mono',monospace;color:${gc(up)};text-align:right;margin-top:3px">${fch(s.change,s.pct)}</div><div style="font-size:10px;color:var(--tx3);text-align:right;margin-top:4px">Vol: ${s.vol}</div></div>
+      </div>
+      <div class="rrow">${['1D','1W','1M','1Y'].map(r=>`<button class="rb" data-r="${r}" style="background:${crng===r?'var(--ac)':'var(--sf2)'};color:${crng===r?'#fff':'var(--tx3)'}">${r}</button>`).join('')}</div>
+      <div id="cht">${mkChart(selSym,crng)}</div>
+      <div style="display:flex;gap:14px;margin-top:6px;font-size:10px;font-family:'DM Mono',monospace;justify-content:flex-end"><span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border:1px solid #00e5a0;display:inline-block"></span>Bullish</span><span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#ff4d6d;display:inline-block"></span>Bearish</span></div>
+    </div>
+    <div class="s22"><div class="sbox"><div class="sl">OPEN</div><div class="sv">${fmtC(s.open)}</div></div><div class="sbox"><div class="sl">MKT CAP</div><div class="sv">${s.cap}</div></div><div class="sbox"><div class="sl">MACD</div><div class="sv" style="color:${s.macd>0?'var(--grn)':'var(--red)'}">${s.macd.toFixed(2)}</div></div><div class="sbox"><div class="sl">SECTOR</div><div class="sv" style="font-size:11px;line-height:1.3">${s.s}</div></div></div>
+    <div class="csm"><div class="clbl">RSI (14) — ${s.rsi>70?'Overbought 🔴':s.rsi<35?'Oversold 🟢':'Neutral 🟡'}</div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="rsitr"><div class="rsifl" style="width:${s.rsi}%"></div></div></div><span style="font-size:16px;font-weight:700;font-family:'DM Mono',monospace;color:${s.rsi>70?'var(--red)':s.rsi<35?'var(--grn)':'var(--amb)'};min-width:36px;text-align:right">${s.rsi}</span></div></div>
+    <div class="csm"><div class="clbl">AI SIGNAL</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${mkBadge(s.signal,s.conf,'lg')}<div style="font-size:12px;color:var(--tx2);line-height:1.55;flex:1;min-width:150px">${sTxt[s.signal]||''}</div></div></div>
+    ${pos?`<div style="background:var(--grn2);border:1px solid rgba(0,229,160,.3);border-radius:12px;padding:11px 14px;font-size:13px;color:var(--grn)">You hold <b>${pos.qty} shares</b> · avg ${fmtC(pos.avgCostUSD)}/share · value ${fmtC(s.price*pos.qty)}</div>`:''}
+    <div style="display:flex;gap:8px"><button id="dbuy" style="flex:1;padding:13px;border-radius:13px;background:var(--grn2);border:1px solid rgba(0,229,160,.35);color:var(--grn);font-size:14px;font-weight:700;cursor:pointer">▲ Buy</button>${pos?`<button id="dsell" style="flex:1;padding:13px;border-radius:13px;background:var(--red2);border:1px solid rgba(255,77,109,.35);color:var(--red);font-size:14px;font-weight:700;cursor:pointer">▼ Sell</button>`:''}</div>
+    <button id="dask" style="background:var(--ac2);border:1px solid rgba(79,142,255,.3);border-radius:13px;padding:13px;color:var(--ac);font-size:13px;font-weight:600;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">🤖 Ask AI about ${s.sym}</button>
+    <div class="disc"><span>⚠️</span><span><b>Educational only.</b> AI signals are not financial advice. Paper trading uses simulated prices.</span></div>`;
+  document.getElementById('bk').onclick=()=>switchPg('market');
+  document.getElementById('wb').onclick=()=>{STOCKS[selSym].watch=!STOCKS[selSym].watch;renderDetail();renderWatch();};
+  document.querySelectorAll('.rb').forEach(b=>{b.onclick=()=>{crng=b.dataset.r;document.getElementById('cht').innerHTML=mkChart(selSym,crng);document.querySelectorAll('.rb').forEach(x=>{x.style.background=x.dataset.r===crng?'var(--ac)':'var(--sf2)';x.style.color=x.dataset.r===crng?'#fff':'var(--tx3)';});};});
+  document.getElementById('dbuy').onclick=()=>openMod(selSym,'BUY');
+  const ds=document.getElementById('dsell');if(ds)ds.onclick=()=>openMod(selSym,'SELL');
+  document.getElementById('dask').onclick=()=>{switchPg('ai');const mb=document.getElementById('mbox');mb.value=`Tell me about ${selSym} — what do you think of it right now?`;mb.focus();updSend();};
+}
+// ═══════════════════ WATCHLIST ═══════════════════
+function renderWatch(){
+  const list=Object.values(STOCKS).filter(s=>s.watch);
+  const el=document.getElementById('wlist');
+  if(!list.length){el.innerHTML=`<div class="empty"><span style="font-size:40px">⭐</span><div style="font-size:15px;font-weight:600">No stocks yet</div><div style="font-size:12px">Open any stock and tap ☆ Watch</div></div>`;return;}
+  el.innerHTML=list.map(s=>{const up=s.pct>=0;return `<div class="sc" data-sym="${s.sym}"><div class="si" style="background:${up?'var(--grn2)':'var(--red2)'};color:${gc(up)}">${s.sym.slice(0,3)}</div><div class="sinfo"><div class="ssym">${s.sym}</div><div class="snm">${s.n}</div></div><div style="margin:0 5px">${mkSpark(s.candles,up)}</div><div class="srt"><div class="spr">${fmtC(s.price)}</div><div class="sch" style="color:${gc(up)}">${up?'+':''}${s.pct.toFixed(2)}%</div></div></div>`;}).join('');
+  el.querySelectorAll('.sc').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.sym)));
+}
+
+// ═══════════════════ AI CHAT ═══════════════════
+// Fixed: proper message alternation, correct header, clear error messages
+let chatLog=[{r:'ai',t:"Hey! 👋 I'm your AI trading assistant. Type any question below and hit ↑ — I'll explain everything in simple terms!"}];
+let chatBusy=false;
+let chatFullscreen=false;
+
+function toggleFS(){
+  chatFullscreen=!chatFullscreen;
+  const bar=document.getElementById('chatbar');
+  const btn=document.getElementById('fsBtn');
+  bar.classList.toggle('hidden',chatFullscreen);
+  btn.textContent=chatFullscreen?'⤡ Exit Full':'⤢ Full Screen';
+  // Also hide float voice in fullscreen
+  document.getElementById('fv').style.display=chatFullscreen?'none':'flex';
+}
+
+function renderChat(){
+  const el=document.getElementById('chatscr');if(!el)return;
+  el.innerHTML=chatLog.map(m=>`<div class="${m.r==='user'?'bu':'ba'}">${escH(m.t).replace(/\n/g,'<br>')}</div>`).join('')+(chatBusy?`<div class="tdots"><span style="animation:pulse 1s infinite 0s"></span><span style="animation:pulse 1s infinite .22s"></span><span style="animation:pulse 1s infinite .44s"></span></div>`:'');
+  requestAnimationFrame(()=>{el.scrollTop=el.scrollHeight;});
+  const s=STOCKS[selSym];
+  const suggs=[`What's the outlook for ${s?.sym||'AAPL'}?`,`Is ${s?.sym||'AAPL'} a good buy?`,'What does RSI mean?','How do I read a candlestick chart?','What is MACD?','What is a bull market?'];
+  const sr=document.getElementById('sgrow');
+  if(sr)sr.innerHTML=suggs.map(q=>`<button class="sg" data-q="${q}">${q}</button>`).join('');
+  document.querySelectorAll('.sg').forEach(b=>{b.onclick=()=>{const mb=document.getElementById('mbox');mb.value=b.dataset.q;mb.focus();updSend();};});
+}
+function escH(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function updSend(){const v=(document.getElementById('mbox')?.value||'').trim();const btn=document.getElementById('sbtn');if(btn)btn.disabled=!v||chatBusy;}
+
+async function sendChat(override){
+  const mb=document.getElementById('mbox');
+  const q=(override||mb?.value||'').trim();
+  if(!q||chatBusy)return;
+  if(mb)mb.value='';
+  chatBusy=true;updSend();
+  chatLog.push({r:'user',t:q});
+  renderChat();
+
+  // Build strictly alternating user/assistant messages
+  // Skip first AI greeting (index 0), then alternate properly
+  const raw=chatLog.slice(1);
+  const msgs=[];
+  for(const m of raw){
+    const role=m.r==='user'?'user':'assistant';
+    if(msgs.length&&msgs[msgs.length-1].role===role)continue;
+    msgs.push({role,content:m.t});
+  }
+  if(!msgs.length||msgs[0].role!=='user')msgs.unshift({role:'user',content:q});
+
+  const s=STOCKS[selSym];
+  const ctx=s?`Context: viewing ${s.sym} (${s.n}), price ${fmtC(s.price)}, ${fch(s.change,s.pct)}, RSI:${s.rsi}, MACD:${s.macd}, Signal:${s.signal} ${s.conf}%, Sector:${s.s}. Portfolio value: ${fmtC(portVal())}.`:'';
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:600,
+        system:`You are StockPilot AI, a friendly stock market assistant for beginners. Be concise (2-4 sentences). Use simple everyday language. Explain technical terms immediately. Be encouraging and warm 😊. For buy/sell questions, note this is educational only, not financial advice. ${ctx}`,
+        messages:msgs
+      })
+    });
+    if(!res.ok){let em='Error '+res.status;try{const j=await res.json();em=j?.error?.message||em;}catch(_){}throw new Error(em);}
+    const data=await res.json();
+    const reply=data?.content?.[0]?.text;
+    if(!reply)throw new Error('No response from AI');
+    chatLog.push({r:'ai',t:reply});
+  }catch(e){
+    console.error('AI:',e.message);
+    chatLog.push({r:'ai',t:`Sorry, I hit a snag (${e.message}). Make sure you're using Chrome or Safari and have an internet connection, then try again! 😊`});
+  }
+  chatBusy=false;updSend();renderChat();
+}
+const mbox=document.getElementById('mbox');
+mbox.addEventListener('input',()=>{mbox.style.height='44px';mbox.style.height=Math.min(mbox.scrollHeight,120)+'px';updSend();});
+mbox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}});
+document.getElementById('sbtn').addEventListener('click',()=>sendChat());
+function clearChat(){chatLog=[{r:'ai',t:'Chat cleared! 👋 Ask me anything about stocks.'}];if(activePg==='ai')renderChat();toast('info','Chat Cleared','History removed');}
+
+// ═══════════════════ TRADING ═══════════════════
+let tSym='',tMode='BUY';
+function openMod(sym,mode){
+  tSym=sym;tMode=mode;const s=STOCKS[sym];if(!s)return;
+  document.getElementById('tmtit').textContent=(mode==='BUY'?'Buy ':'Sell ')+sym;
+  document.getElementById('tmtit').style.color=mode==='BUY'?'var(--grn)':'var(--red)';
+  document.getElementById('tmsym').textContent=sym;document.getElementById('tmnm').textContent=s.n;
+  document.getElementById('tmprc').textContent=fmtC(s.price);document.getElementById('tmpct').style.color=gc(s.pct>=0);document.getElementById('tmpct').textContent=(s.pct>=0?'+':'')+s.pct.toFixed(2)+'%';
+  document.getElementById('tm-verb').textContent=mode==='BUY'?'buy':'sell';document.getElementById('qinp').value='1';updTot();
+  document.getElementById('tmok').style.background=mode==='BUY'?'var(--grn)':'var(--red)';document.getElementById('tmok').style.color=mode==='BUY'?'#000':'#fff';document.getElementById('tmok').textContent=mode==='BUY'?'Confirm Buy':'Confirm Sell';
+  document.getElementById('tmod').classList.add('open');
+}
+function updTot(){const s=STOCKS[tSym];if(!s)return;const qty=parseInt(document.getElementById('qinp').value)||0;document.getElementById('tmtot').textContent=fmtC(s.price*qty);document.getElementById('tmbal').textContent=fmtC(port.cash);}
+document.getElementById('qinp').addEventListener('input',updTot);
+document.getElementById('tmok').addEventListener('click',()=>{
+  const s=STOCKS[tSym];if(!s)return;const qty=parseInt(document.getElementById('qinp').value)||0;if(qty<1)return;
+  const prUSD=s.price,total=+(prUSD*qty).toFixed(2);
+  if(tMode==='BUY'){
+    if(total>port.cash){toast('sell','Insufficient Balance',`Need ${fmtC(total)}, have ${fmtC(port.cash)}`);return;}
+    port.cash=+(port.cash-total).toFixed(2);if(!port.pos[tSym])port.pos[tSym]={sym:tSym,qty:0,avgCostUSD:0};
+    const pos=port.pos[tSym];const newAvg=((pos.avgCostUSD*pos.qty)+total)/(pos.qty+qty);pos.qty+=qty;pos.avgCostUSD=+newAvg.toFixed(4);
+    port.hist.push({type:'BUY',sym:tSym,qty,prUSD,total,date:new Date().toLocaleDateString('en-GB')});toast('buy',`Bought ${qty} × ${tSym}`,`${fmtC(total)} spent`);
+  } else {
+    const pos=port.pos[tSym];if(!pos||pos.qty<qty){toast('sell','Not Enough Shares',`You hold ${pos?.qty||0}`);return;}
+    port.cash=+(port.cash+total).toFixed(2);pos.qty-=qty;if(pos.qty===0)delete port.pos[tSym];
+    port.hist.push({type:'SELL',sym:tSym,qty,prUSD,total,date:new Date().toLocaleDateString('en-GB')});toast('info',`Sold ${qty} × ${tSym}`,`${fmtC(total)} received`);
+  }
+  closeMod();if(activePg==='trade')renderTrade();if(activePg==='detail')renderDetail();
+});
+function closeMod(){document.getElementById('tmod').classList.remove('open');}
+document.getElementById('tmod').addEventListener('click',e=>{if(e.target===document.getElementById('tmod'))closeMod();});
+
+function renderTrade(){
+  const pnl=portPnL(),val=portVal(),up=pnl>=0;
+  document.getElementById('thero').innerHTML=`
+    <div style="font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace;letter-spacing:.08em;margin-bottom:4px">PAPER TRADING PORTFOLIO</div>
+    <div class="tbal">${fmtC(val)}</div>
+    <div class="tpnl" style="color:${gc(up)}">${up?'▲':'▼'} ${fmtC(Math.abs(pnl))} (${up?'+':''}${((pnl/PORT_START)*100).toFixed(2)}%) all time P&L</div>
+    <div style="display:flex;gap:12px;margin-top:10px;font-size:11px;color:var(--tx2)"><span>Cash: <b style="color:var(--tx)">${fmtC(port.cash)}</b></span><span>Invested: <b style="color:var(--tx)">${fmtC(val-port.cash)}</b></span><span>Trades: <b style="color:var(--tx)">${port.hist.length}</b></span></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="tbtn2" style="background:var(--grn2);border:1px solid rgba(0,229,160,.35);color:var(--grn)" onclick="switchPg('market');toast('info','Pick a stock','Open any stock and tap Buy')">+ Buy Stock</button>
+      <button class="tbtn2" style="background:var(--red2);border:1px solid rgba(255,77,109,.35);color:var(--red)" onclick="quickSell()">− Sell Position</button>
+    </div>`;
+  const pos=Object.values(port.pos).filter(p=>p.qty>0);
+  const pel=document.getElementById('positions');
+  if(!pos.length){pel.innerHTML=`<div class="empty" style="padding:24px"><span style="font-size:32px">📭</span><div>No open positions</div><div style="font-size:11px">Buy stocks from the Market tab</div></div>`;}
+  else{pel.innerHTML=pos.map(p=>{const s=STOCKS[p.sym];if(!s)return '';const cv=s.price*p.qty,co=p.avgCostUSD*p.qty,pn=cv-co,u2=pn>=0,pt=((pn/co)*100).toFixed(2);return `<div class="pcrd" onclick="openDetail('${p.sym}')"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:14px;font-weight:700">${p.sym} <span style="font-size:11px;color:var(--tx3)">×${p.qty}</span></div><div style="font-size:11px;color:var(--tx3);margin-top:1px">${s.n}</div><div style="font-size:11px;color:var(--tx2);margin-top:4px">Avg: ${fmtC(p.avgCostUSD)}/share</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:700;font-family:'DM Mono',monospace">${fmtC(cv)}</div><div style="font-size:12px;color:${gc(u2)};font-family:'DM Mono',monospace">${u2?'+':''}${fmtC(pn)} (${u2?'+':''}${pt}%)</div><button onclick="event.stopPropagation();openMod('${p.sym}','SELL')" style="margin-top:6px;padding:4px 12px;border-radius:8px;background:var(--red2);border:1px solid rgba(255,77,109,.3);color:var(--red);font-size:11px;cursor:pointer;font-weight:600">Sell</button></div></div></div>`;}).join('');}
+  const hel=document.getElementById('thist');
+  if(!port.hist.length){hel.innerHTML=`<div class="empty" style="padding:16px"><span style="font-size:11px;color:var(--tx3)">No trades yet</span></div>`;}
+  else{hel.innerHTML=[...port.hist].reverse().slice(0,30).map(h=>{const u2=h.type==='BUY';return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sf);border-radius:12px;border:1px solid var(--b1)"><div style="display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:9px;background:${u2?'var(--grn2)':'var(--red2)'};display:flex;align-items:center;justify-content:center;font-size:13px">${u2?'📈':'📉'}</div><div><div style="font-size:13px;font-weight:600">${h.type} ${h.sym}</div><div style="font-size:11px;color:var(--tx3)">${h.qty} shares · ${h.date}</div></div></div><div style="text-align:right"><div style="font-size:13px;font-weight:600;color:${u2?'var(--red)':'var(--grn)'};font-family:'DM Mono',monospace">${u2?'-':'+'}${fmtC(h.total)}</div><div style="font-size:10px;color:var(--tx3)">${fmtC(h.prUSD)}/share</div></div></div>`;}).join('');}
+}
+function quickSell(){const p=Object.values(port.pos).filter(p=>p.qty>0);if(!p.length){toast('info','No Positions','Buy some stocks first');return;}openMod(p[0].sym,'SELL');}
+
+// ═══════════════════ LEARN (50 lessons across 5 chapters with quizzes) ═══════════════════
+const CHAPTERS=[
+  {title:'Chapter 1: Stock Market Basics',ico:'🏛️',color:'#4f8eff',lessons:[
+    {t:'What is the Stock Market?',sub:'Buying and selling ownership in companies',content:`<h4>What is a stock?</h4><p>A stock (share) is a tiny piece of ownership in a company. Buy Apple stock and you literally own a fraction of Apple. If Apple grows, your shares are worth more.</p><h4>Why do companies list on stock markets?</h4><p>To raise money. Instead of borrowing from banks, they sell shares to the public. In return, investors share in future profits.</p><h4>How do you make money?</h4><ul><li><b>Price appreciation</b> — buy at £10, sell at £15</li><li><b>Dividends</b> — regular cash payments from company profits</li></ul><h4>Key market terms</h4><ul><li><b>Bull market</b> — prices rising overall</li><li><b>Bear market</b> — prices falling overall</li><li><b>Index</b> — a basket of stocks (e.g. S&P 500 = top 500 US companies)</li></ul>`,quiz:{q:'What does it mean to own a stock?',opts:['You lend money to a company','You own a small piece of a company','You can control company decisions','You get a guaranteed profit'],ans:1,fb:'Correct! Owning a stock means you own a small fraction of that company.'}},
+    {t:'Stock Exchanges & Indices',sub:'Where stocks are traded',content:`<h4>Stock Exchanges</h4><p>Exchanges are regulated marketplaces where stocks are bought and sold. Major ones include the New York Stock Exchange (NYSE), NASDAQ, and the London Stock Exchange (LSE).</p><h4>Market Indices</h4><ul><li><b>S&P 500</b> — top 500 US companies by market cap</li><li><b>FTSE 100</b> — top 100 UK companies on the LSE</li><li><b>NASDAQ Composite</b> — tech-heavy US index</li><li><b>Dow Jones (DJIA)</b> — 30 major US blue-chip companies</li></ul><h4>Why do indices matter?</h4><p>Indices give you a quick snapshot of overall market health. When the S&P 500 is up 1%, most stocks in the US went up that day.</p>`,quiz:{q:'What is the FTSE 100?',opts:['Top 100 US technology companies','Top 100 UK companies on the London Stock Exchange','An index of 100 global currencies','A list of the 100 most expensive stocks'],ans:1,fb:'Correct! The FTSE 100 tracks the 100 largest companies listed on the London Stock Exchange.'}},
+    {t:'How Prices Move',sub:'Supply, demand and price discovery',content:`<h4>The basic rule: supply & demand</h4><p>Stock prices move because buyers and sellers constantly negotiate. More buyers than sellers = price goes up. More sellers than buyers = price goes down.</p><h4>What drives buying and selling?</h4><ul><li>Company earnings reports (profits up = stock often rises)</li><li>Economic news (interest rates, inflation, GDP)</li><li>News and sentiment (scandals, breakthroughs, CEO changes)</li><li>Institutional investors (big funds moving billions)</li></ul><h4>Market makers</h4><p>Market makers are firms that always stand ready to buy or sell. They ensure there's always liquidity — you can always trade instantly rather than waiting for a buyer.</p>`,quiz:{q:'What happens to a stock price when there are more sellers than buyers?',opts:['Price goes up','Price stays the same','Price goes down','Price is frozen'],ans:2,fb:'Correct! More sellers than buyers means demand falls and prices drop.'}},
+    {t:'Market Capitalisation',sub:'How to measure a company\'s size',content:`<h4>What is market cap?</h4><p>Market cap = share price × total number of shares. It's the total value the market places on a company right now.</p><h4>Size categories</h4><ul><li><b>Large cap</b> — over £10bn (Apple, Microsoft) — more stable</li><li><b>Mid cap</b> — £2bn–£10bn — balance of growth and stability</li><li><b>Small cap</b> — under £2bn — higher risk, higher potential growth</li><li><b>Micro/Nano cap</b> — under £300m — very speculative</li></ul><h4>Why does this matter?</h4><p>Large caps are generally safer but grow slowly. Small caps can 10x but can also go to zero. Your allocation should reflect your risk tolerance.</p>`,quiz:{q:'How is market capitalisation calculated?',opts:['Annual revenue × profit margin','Share price × total shares outstanding','Total assets minus total debts','CEO salary × 1000'],ans:1,fb:'Exactly right! Market cap = share price multiplied by total shares outstanding.'}},
+    {t:'Types of Stocks',sub:'Growth, value, income and more',content:`<h4>Growth Stocks</h4><p>Companies expected to grow faster than average. They often reinvest profits rather than paying dividends. Examples: Tesla, Nvidia. High potential, high risk.</p><h4>Value Stocks</h4><p>Companies that appear underpriced relative to their fundamentals. Warren Buffett's speciality. Examples: Berkshire Hathaway, JPMorgan. Lower risk, steadier returns.</p><h4>Income/Dividend Stocks</h4><p>Companies that pay regular dividends. Great for passive income. Examples: AT&T, Coca-Cola. Lower growth but reliable cash flow.</p><h4>Defensive Stocks</h4><p>Companies whose business doesn't depend much on the economy. Food, utilities, healthcare. They hold up better in recessions.</p>`,quiz:{q:'What type of stock is best known for paying regular cash dividends?',opts:['Growth stocks','Value stocks','Income stocks','Micro-cap stocks'],ans:2,fb:'Correct! Income stocks (also called dividend stocks) are chosen for their regular dividend payments.'}},
+    {t:'What is an ETF?',sub:'The beginner\'s best friend',content:`<h4>Exchange-Traded Fund</h4><p>An ETF is a basket of many stocks bundled into one. Buying SPY (S&P 500 ETF) means you instantly own tiny pieces of 500 companies. One purchase = instant diversification.</p><h4>Why are ETFs great for beginners?</h4><ul><li>Instant diversification — one trade covers hundreds of companies</li><li>Low fees (often 0.03%–0.2% per year)</li><li>Trades like a stock — buy/sell any time the market is open</li><li>Reduces single-company risk</li></ul><h4>Popular ETFs</h4><ul><li><b>SPY</b> — S&P 500 (top 500 US companies)</li><li><b>QQQ</b> — NASDAQ 100 (top 100 tech-heavy companies)</li><li><b>GLD</b> — tracks gold price</li><li><b>ARKK</b> — innovation/disruptive technology</li></ul>`,quiz:{q:'What is the main advantage of buying an ETF over a single stock?',opts:['ETFs always beat individual stocks in returns','ETFs give you instant diversification across many companies','ETFs are exempt from capital gains tax','ETFs pay higher dividends'],ans:1,fb:'Correct! The main advantage of ETFs is instant diversification — one purchase gives you exposure to many companies at once.'}},
+    {t:'Bull vs Bear Markets',sub:'Understanding market cycles',content:`<h4>Bull Market</h4><p>A bull market is a sustained period of rising prices — typically defined as a 20%+ rise from recent lows. Bull markets are driven by economic growth, rising earnings, and investor optimism.</p><h4>Bear Market</h4><p>A bear market is a sustained decline of 20%+ from recent highs. Driven by recessions, crises, rising interest rates, or loss of confidence.</p><h4>How long do they last?</h4><ul><li>Average bull market: ~4 years</li><li>Average bear market: ~10 months</li><li>Since 1929, the stock market has always recovered from every bear market</li></ul><h4>What should you do in a bear market?</h4><p>The worst thing is panic selling. Most long-term investors simply hold, and some buy more at discounted prices (called "buying the dip").</p>`,quiz:{q:'How is a bear market officially defined?',opts:['Any single day when stocks fall','A decline of 5% from recent highs','A sustained decline of 20% or more from recent highs','Three consecutive months of losses'],ans:2,fb:'Correct! A bear market is defined as a decline of 20% or more from recent highs, sustained over time.'}}
+  ]},
+  {title:'Chapter 2: Reading Charts',ico:'📊',color:'#00e5a0',lessons:[
+    {t:'Introduction to Charts',sub:'Line, bar and candlestick basics',content:`<h4>Why use charts?</h4><p>Charts show you the history of a stock's price movements. They help you spot trends, find good entry and exit points, and understand how a stock behaves over time.</p><h4>Types of charts</h4><ul><li><b>Line chart</b> — connects closing prices. Simple and clean for trend spotting.</li><li><b>Bar chart (OHLC)</b> — shows Open, High, Low, Close for each period</li><li><b>Candlestick chart</b> — same as bar chart but more visual and widely used</li></ul><h4>Time frames</h4><ul><li>1D — intraday, shows each hour or minute</li><li>1W — shows each day over a week</li><li>1M — shows each day or week over a month</li><li>1Y — shows each week or month over a year</li></ul>`,quiz:{q:'What does a line chart typically connect?',opts:['Opening prices','Closing prices','Highest prices of the day','Average prices'],ans:1,fb:'Correct! A line chart connects the closing price for each period, making it the simplest chart type.'}},
+    {t:'Candlestick Charts',sub:'Reading OHLC bars visually',content:`<h4>The anatomy of a candle</h4><p>Each candle shows 4 price points: Open (where price started), High (peak), Low (trough), Close (where price ended). The coloured body shows the open-to-close range. Thin wicks show highs and lows.</p><h4>Green (bullish) candle</h4><p>Close is HIGHER than open — buyers won this period. Price went up.</p><h4>Red (bearish) candle</h4><p>Close is LOWER than open — sellers won. Price went down.</p><h4>Key patterns</h4><ul><li><b>Doji</b> — tiny body, open ≈ close. Indecision.</li><li><b>Hammer</b> — small body, long bottom wick. Potential reversal from a downtrend.</li><li><b>Shooting star</b> — small body, long top wick. Potential reversal from an uptrend.</li></ul>`,quiz:{q:'What does a red (bearish) candlestick tell you?',opts:['The closing price was higher than the opening price','The closing price was lower than the opening price','The stock had no movement that period','The stock hit an all-time high'],ans:1,fb:'Correct! A red candlestick means the price closed lower than it opened — sellers were in control.'}},
+    {t:'Support & Resistance',sub:'Key price levels every trader watches',content:`<h4>Support levels</h4><p>A support level is a price where a stock has repeatedly bounced back up. Think of it as a floor — buyers step in strongly at this price. The more times a support holds, the stronger it is.</p><h4>Resistance levels</h4><p>Resistance is a price ceiling where sellers consistently push the price back down. Every time the stock reaches this level, selling overwhelms buying.</p><h4>Breakouts</h4><p>When a stock breaks through resistance, it often surges upward as sellers are overwhelmed. This is called a breakout and is a common trading signal.</p><h4>Breakdown</h4><p>When a stock breaks below support, it often falls sharply. Support becoming resistance is a bearish sign.</p>`,quiz:{q:'What happens when a stock price breaks above a resistance level?',opts:['The stock usually reverses downward immediately','The stock often continues to rise — called a breakout','Trading is halted automatically','The stock becomes worthless'],ans:1,fb:'Correct! Breaking above resistance is called a breakout, and often signals further price increases as sellers are overwhelmed.'}},
+    {t:'Moving Averages',sub:'Smoothing out price noise',content:`<h4>What is a moving average?</h4><p>A moving average (MA) smooths out day-to-day price fluctuations by averaging the price over a period. This makes it easier to see the true trend without noise.</p><h4>Types</h4><ul><li><b>SMA (Simple Moving Average)</b> — equal weight to all periods</li><li><b>EMA (Exponential Moving Average)</b> — more weight to recent prices, reacts faster</li></ul><h4>Key moving averages</h4><ul><li><b>50-day MA</b> — medium-term trend indicator</li><li><b>200-day MA</b> — long-term trend. Stock above 200MA = generally bullish.</li></ul><h4>Golden Cross / Death Cross</h4><ul><li><b>Golden Cross</b> — 50MA crosses above 200MA → strong bullish signal</li><li><b>Death Cross</b> — 50MA crosses below 200MA → strong bearish signal</li></ul>`,quiz:{q:'What is a Golden Cross?',opts:['When a stock hits an all-time high','When the 50-day MA crosses above the 200-day MA','When volume doubles in a single day','When RSI reaches 100'],ans:1,fb:"Correct! A Golden Cross occurs when the 50-day moving average crosses above the 200-day moving average — it's considered a strong bullish signal."}},
+    {t:'Trading Volume',sub:'The fuel behind price movements',content:`<h4>What is trading volume?</h4><p>Volume is the number of shares traded during a period. High volume = strong interest in the stock. Low volume = weak interest.</p><h4>Why volume matters</h4><p>A price move on high volume is much more significant than the same move on low volume. High-volume breakouts are more reliable than low-volume ones.</p><h4>Volume signals</h4><ul><li><b>Rising price + rising volume</b> — strong, healthy uptrend</li><li><b>Rising price + falling volume</b> — weakening uptrend, potential reversal</li><li><b>Falling price + rising volume</b> — strong selling pressure</li><li><b>Falling price + falling volume</b> — selling is slowing, potential bottom</li></ul>`,quiz:{q:'If a stock breaks out to a new high on very low volume, what does that suggest?',opts:["It's a very reliable breakout","The breakout may be weak and could fail","Volume doesn't matter for breakouts","The stock will definitely keep rising"],ans:1,fb:'Correct! A breakout on low volume is less reliable and more likely to fail. High volume confirms that many investors are genuinely interested.'}},
+    {t:'Chart Patterns',sub:'Classic formations to watch',content:`<h4>Head and Shoulders</h4><p>A reversal pattern with three peaks — left shoulder, higher head, right shoulder. When price breaks below the "neckline" between the shoulders, it signals a downtrend reversal.</p><h4>Double Bottom (W pattern)</h4><p>Two troughs at roughly the same level. Price bounces twice from support and then breaks upward. A bullish reversal pattern.</p><h4>Cup and Handle</h4><p>A rounded bottom (the cup) followed by a small pullback (the handle), then a breakout. Common in growth stocks during uptrends.</p><h4>Triangles</h4><ul><li><b>Ascending triangle</b> — flat top, rising bottom → bullish</li><li><b>Descending triangle</b> — flat bottom, falling top → bearish</li><li><b>Symmetrical triangle</b> — converging lines → breakout either way</li></ul>`,quiz:{q:'What does a Head and Shoulders pattern signal?',opts:['A bullish continuation','A potential downtrend reversal','An earnings announcement','A stock split'],ans:1,fb:'Correct! The Head and Shoulders pattern is a classic bearish reversal — it signals that an uptrend is likely ending.'}}
+  ]},
+  {title:'Chapter 3: Technical Indicators',ico:'📉',color:'#f5c542',lessons:[
+    {t:'RSI — Relative Strength Index',sub:'Measuring overbought and oversold conditions',content:`<h4>What is RSI?</h4><p>RSI measures momentum — how fast and how much prices have moved recently. It's a number from 0–100 that acts like a thermometer for buying pressure.</p><h4>Key levels</h4><ul><li><b>RSI above 70</b> = Overbought. Stock may have risen too fast. Potential sell signal.</li><li><b>RSI below 30</b> = Oversold. Stock may have fallen too far. Potential buy signal.</li><li><b>RSI 30–70</b> = Neutral zone.</li></ul><h4>Divergence</h4><p>RSI divergence is powerful. If stock price makes a new high but RSI doesn't, that's bearish divergence — a warning the rally is weakening.</p><h4>Important caveat</h4><p>RSI above 70 doesn't mean sell immediately. In strong trends, stocks stay overbought for weeks. Always confirm with other signals.</p>`,quiz:{q:'An RSI reading of 25 suggests what?',opts:['The stock is overbought and likely to fall','The stock is oversold and may bounce upward','The stock has no momentum','RSI below 30 means nothing on its own'],ans:1,fb:"Correct! RSI below 30 indicates the stock is oversold — it may have fallen too far too fast and could be due for a bounce, though it's not a guaranteed buy signal."}},
+    {t:'MACD',sub:'Moving Average Convergence Divergence',content:`<h4>What is MACD?</h4><p>MACD shows the relationship between two moving averages — the 12-day EMA and 26-day EMA. The MACD line = 12 EMA minus 26 EMA. The signal line = 9-day EMA of MACD.</p><h4>Trading signals</h4><ul><li><b>MACD crosses above signal line</b> → bullish signal</li><li><b>MACD crosses below signal line</b> → bearish signal</li><li><b>MACD above 0</b> → positive momentum</li><li><b>MACD below 0</b> → negative momentum</li></ul><h4>Histogram</h4><p>The histogram shows the difference between MACD and signal line. Growing histogram bars = increasing momentum. Shrinking bars = momentum fading.</p>`,quiz:{q:'What does it mean when the MACD line crosses above the signal line?',opts:['A bearish sell signal','A bullish buy signal','The stock will definitely rise 10%','MACD and signal lines should never cross'],ans:1,fb:"Correct! When MACD crosses above its signal line, it's considered a bullish signal indicating upward momentum is building."}},
+    {t:'Bollinger Bands',sub:'Volatility bands around price',content:`<h4>What are Bollinger Bands?</h4><p>Bollinger Bands are three lines: a 20-day moving average in the middle, with bands 2 standard deviations above and below. They expand when volatility is high and contract when low.</p><h4>Reading Bollinger Bands</h4><ul><li><b>Price touching upper band</b> — potentially overbought</li><li><b>Price touching lower band</b> — potentially oversold</li><li><b>Bands contracting (squeeze)</b> — low volatility, big move likely coming</li><li><b>Bands expanding</b> — high volatility, trend in progress</li></ul><h4>Bollinger Bounce</h4><p>In ranging markets, price tends to bounce between the upper and lower bands. In trending markets, price can "walk" along one band.</p>`,quiz:{q:'What does a Bollinger Band squeeze (bands getting very narrow) indicate?',opts:['The stock is about to crash','Low volatility, suggesting a big move may be coming soon','The stock is in a perfect stable trend','Trading should be stopped'],ans:1,fb:'Correct! A Bollinger Band squeeze means volatility has been very low — this often precedes a large price move in either direction.'}},
+    {t:'Stochastic Oscillator',sub:'Momentum and overbought/oversold',content:`<h4>What is the Stochastic Oscillator?</h4><p>Similar to RSI, the Stochastic (0–100) compares a stock's closing price to its price range over a recent period (usually 14 days). It has two lines: %K (fast) and %D (slow).</p><h4>Key levels</h4><ul><li><b>Above 80</b> = Overbought</li><li><b>Below 20</b> = Oversold</li></ul><h4>Buy/sell signals</h4><ul><li>%K crosses above %D while below 20 → buy signal</li><li>%K crosses below %D while above 80 → sell signal</li></ul><h4>Use with other indicators</h4><p>The Stochastic works best with support/resistance levels. A stochastic sell signal at a resistance level is more reliable than in the middle of a trend.</p>`,quiz:{q:'What does a Stochastic Oscillator reading above 80 suggest?',opts:['The stock is oversold and likely to rise','The stock is overbought and may face selling pressure','The stock will definitely reverse','Stochastic over 80 is always a buy'],ans:1,fb:'Correct! Stochastic above 80 indicates overbought conditions — the stock may be due for a pullback, though it can remain overbought in strong trends.'}},
+    {t:'Fibonacci Retracements',sub:'Natural price correction levels',content:`<h4>What are Fibonacci levels?</h4><p>After a major price move, stocks often retrace (pull back) by predictable percentages based on the Fibonacci sequence. Key retracement levels: 23.6%, 38.2%, 50%, 61.8%, 78.6%.</p><h4>How to use them</h4><p>Draw Fibonacci from a major swing low to swing high (or vice versa for a downtrend). The retracement levels then act as potential support or resistance.</p><h4>Most important level</h4><p>The 61.8% level (the "golden ratio") is considered the most significant. If a stock holds here after a pullback, it often resumes its original trend.</p><h4>Combining with other signals</h4><p>Fibonacci is most powerful when combined with other signals — if RSI is oversold AND price is at 61.8% Fibonacci support, that's a high-probability setup.</p>`,quiz:{q:'What is the most significant Fibonacci retracement level?',opts:['23.6%','38.2%','61.8% (the golden ratio)','100%'],ans:2,fb:"Correct! The 61.8% Fibonacci retracement level, derived from the golden ratio, is considered the most significant. It's often where strong trends pause before resuming."}},
+    {t:'Combining Indicators',sub:'How to build a complete analysis',content:`<h4>The danger of single indicators</h4><p>Every indicator gives false signals sometimes. RSI says buy but the stock keeps falling. MACD says sell but the stock keeps rising. Relying on one indicator alone is dangerous.</p><h4>Confluence — the key concept</h4><p>Confluence means multiple indicators agreeing at the same time. A buy setup where RSI is oversold, price is at Fibonacci support, AND MACD is about to cross up is far more reliable than any single signal.</p><h4>A simple confluence checklist</h4><ul><li>Is price at a key support/resistance level?</li><li>What does RSI say?</li><li>What does MACD say?</li><li>What is the overall trend (above or below 200 MA)?</li><li>Is volume confirming the move?</li></ul><h4>Rule of thumb</h4><p>Look for at least 3 indicators confirming the same direction before taking a trade.</p>`,quiz:{q:'What is "confluence" in technical analysis?',opts:['When a stock reaches its all-time high','When multiple indicators agree on the same trade signal','When trading volume exceeds 1 million shares','When a stock pays a special dividend'],ans:1,fb:'Correct! Confluence means multiple indicators are pointing in the same direction simultaneously, which significantly increases the reliability of a trading signal.'}}
+  ]},
+  {title:'Chapter 4: Risk & Strategy',ico:'⚖️',color:'#ff4d6d',lessons:[
+    {t:'Risk Management Fundamentals',sub:'Protecting your capital above all else',content:`<h4>The #1 rule of trading</h4><p>Preserve capital first, make profits second. Even the best traders lose 40–50% of their trades. What separates professionals from amateurs is how they manage the losing trades.</p><h4>The 1% rule</h4><p>Never risk more than 1–2% of your total capital on a single trade. With a £10,000 portfolio, max risk per trade = £100–£200. This means even 10 consecutive losses only costs you 10–20%.</p><h4>Risk/Reward ratio</h4><p>Only take trades where potential reward is at least 2× the risk. If you risk £100, your target profit should be at least £200. This means you can be right only 40% of the time and still be profitable.</p><h4>Never move your stop-loss wider</h4><p>"Letting a loser run" hoping it recovers is the #1 cause of account blowouts. If your stop is hit, exit without emotion.</p>`,quiz:{q:'If you risk £150 on a trade, what should your minimum target profit be using the 2:1 risk/reward rule?',opts:['£75','£150','£300','£500'],ans:2,fb:"Correct! The 2:1 risk/reward rule means your profit target should be at least twice your risk. Risking £150 means targeting at least £300 profit."}},
+    {t:'Stop-Loss Orders',sub:'Your automatic protection system',content:`<h4>What is a stop-loss?</h4><p>A stop-loss is a pre-set price at which you automatically sell if the stock moves against you. It removes emotion from the exit decision — the trade executes whether you're watching or not.</p><h4>Types of stop-losses</h4><ul><li><b>Fixed stop</b> — set at a specific price (e.g. sell if price drops to £45)</li><li><b>Percentage stop</b> — sell if price drops X% from entry (e.g. 5%)</li><li><b>ATR stop</b> — based on Average True Range — adjusts to volatility</li><li><b>Trailing stop</b> — moves up as price rises, locks in profits</li></ul><h4>Where to place your stop</h4><p>Place stops below support levels, not at round numbers. Stops at round numbers (e.g. £50.00) are easily triggered — professional traders know retail investors put stops there.</p>`,quiz:{q:'What is a trailing stop-loss?',opts:['A stop-loss that never moves','A stop-loss that follows price upward, locking in profits as the stock rises','A stop-loss placed below a round number','A stop-loss that doubles in size over time'],ans:1,fb:"Correct! A trailing stop-loss moves upward as the stock price rises, automatically locking in profits while still protecting against a reversal."}},
+    {t:'Position Sizing',sub:'How much to invest in each trade',content:`<h4>What is position sizing?</h4><p>Position sizing determines how many shares to buy. It's calculated from your risk tolerance — not from how much you want to make.</p><h4>The formula</h4><p>Position size = Risk amount ÷ (Entry price − Stop price)</p><p>Example: Portfolio £10,000. Risk 1% = £100. Entry £50, stop at £47. Risk per share = £3. Position size = £100 ÷ £3 = 33 shares.</p><h4>Why this matters</h4><p>Buying the same £ amount in every stock ignores that some stocks are more volatile than others. A proper position sizing formula adjusts for this automatically.</p><h4>Scale in, scale out</h4><p>Consider buying half your position first, then adding the other half once the trade confirms. This reduces risk if you're early.</p>`,quiz:{q:'Using the formula: risk = £200, entry = £100, stop = £90. What is the correct position size?',opts:['10 shares','20 shares','100 shares','5 shares'],ans:1,fb:'Correct! Risk per share = £100 − £90 = £10. Position size = £200 ÷ £10 = 20 shares.'}},
+    {t:'Diversification',sub:'Don\'t put all your eggs in one basket',content:`<h4>What is diversification?</h4><p>Spreading investments across different assets, sectors, and geographies to reduce the impact of any single failure. If one sector crashes, others may hold steady.</p><h4>How to diversify</h4><ul><li><b>By sector</b> — tech, healthcare, energy, consumer goods, finance</li><li><b>By geography</b> — US, UK, Europe, emerging markets</li><li><b>By asset class</b> — stocks, bonds, gold, real estate (REITs)</li><li><b>By company size</b> — large cap, mid cap, small cap</li></ul><h4>Correlation</h4><p>True diversification means holding assets that don't move together. Tech stocks often move together. Tech + gold is better diversification since they're often inversely correlated.</p><h4>Over-diversification</h4><p>Owning 50 stocks doesn't add much more protection than owning 15–20. Too many positions make it impossible to track them properly.</p>`,quiz:{q:'What is the main purpose of diversification?',opts:['To maximise returns','To reduce risk by spreading investments across different assets','To avoid paying taxes','To trade more frequently'],ans:1,fb:'Correct! Diversification aims to reduce risk by ensuring no single investment can devastate your portfolio. Different assets often move in different directions.'}},
+    {t:'Trading Psychology',sub:'Mastering the mental game',content:`<h4>Why psychology is #1</h4><p>Studies show that emotions — specifically fear and greed — are responsible for most trading losses. You can have the perfect strategy and still lose if you can't control emotions.</p><h4>The 4 deadly emotions</h4><ul><li><b>Greed</b> — holding winners too long, adding to winning positions recklessly</li><li><b>Fear</b> — selling winners too early, not taking good setups</li><li><b>Hope</b> — holding losers, believing they'll come back</li><li><b>Ego</b> — refusing to admit a trade is wrong</li></ul><h4>Building mental discipline</h4><ul><li>Write down your trading plan before entering every trade</li><li>Journal every trade — why you entered, why you exited</li><li>Never trade to "make back" losses from the same day</li><li>Take breaks after 3 consecutive losses</li></ul>`,quiz:{q:'What is "revenge trading"?',opts:["Copying another trader's strategy","Making impulsive trades to recover losses from earlier","Trading the same stock twice in one day","Short-selling a stock you own"],ans:1,fb:"Correct! Revenge trading means making impulsive, emotional trades to immediately recover losses. It's one of the most destructive habits a trader can have."}},
+    {t:'Common Trading Mistakes',sub:'Learn from other people\'s losses',content:`<h4>Mistake 1: Trading without a plan</h4><p>Entering trades based on gut feel or tips. Every trade should have a defined entry, stop-loss, and target BEFORE you click buy.</p><h4>Mistake 2: Overtrading</h4><p>More trades ≠ more profits. Each trade has friction costs (spreads, fees). Quality over quantity — wait for high-probability setups.</p><h4>Mistake 3: Chasing price</h4><p>Buying a stock after it's already up 10% because you don't want to miss out (FOMO). You've missed most of the move and are now buying at risk.</p><h4>Mistake 4: Ignoring your stop-loss</h4><p>"It'll come back." The most expensive words in trading. When your stop is hit, get out.</p><h4>Mistake 5: No risk management</h4><p>Going "all in" on a single idea. One wrong call can wipe out months of gains.</p>`,quiz:{q:'What does FOMO stand for in trading context?',opts:['Free Online Market Operations','Fear Of Missing Out','Financial Options Market Order','Forward Operations Market Opening'],ans:1,fb:'Correct! FOMO — Fear Of Missing Out — leads traders to chase rallies and buy at tops. It\'s one of the most common and costly trading psychology traps.'}},
+    {t:'Trading Strategies Overview',sub:'Different approaches for different goals',content:`<h4>Day Trading</h4><p>Opening and closing trades within the same day. Fast-paced, requires full-time attention, very high skill level. Not recommended for beginners.</p><h4>Swing Trading</h4><p>Holding trades for days to weeks. Catches medium-term price swings. More manageable, still requires active monitoring.</p><h4>Position Trading</h4><p>Holding for weeks to months. Based on longer-term trends and fundamentals. Less stressful, fewer decisions.</p><h4>Investing (Buy and Hold)</h4><p>Buying quality assets and holding for years. Warren Buffett's approach. Statistically the most reliable method for most people.</p><h4>Which is right for you?</h4><p>Beginners: start with position trading or investing. Build skills first, then consider shorter time frames if desired.</p>`,quiz:{q:'Which trading style involves holding positions for years rather than days or weeks?',opts:['Day trading','Swing trading','Position trading','Buy and hold investing'],ans:3,fb:"Correct! Buy and hold investing involves holding quality assets for years. It's historically the most reliable approach for most people and was championed by Warren Buffett."}}
+  ]},
+  {title:'Chapter 5: Fundamental Analysis',ico:'🔍',color:'#a78bfa',lessons:[
+    {t:'What is Fundamental Analysis?',sub:'Valuing a company beyond its share price',content:`<h4>Technical vs Fundamental</h4><p>Technical analysis studies price charts and patterns. Fundamental analysis studies the actual business — its revenues, profits, debts, management, and competitive position.</p><h4>The core question</h4><p>Is this stock cheap or expensive relative to what the business is actually worth? A stock at £200 might be cheap if the company earns £50/share. The same stock might be expensive if it earns £1/share.</p><h4>Key metrics</h4><ul><li><b>Revenue</b> — total sales</li><li><b>Net profit</b> — what's left after all costs</li><li><b>EPS (Earnings Per Share)</b> — profit divided by shares outstanding</li><li><b>P/E ratio</b> — price divided by earnings per share</li><li><b>ROE (Return on Equity)</b> — how efficiently management uses shareholder money</li></ul>`,quiz:{q:'What does EPS stand for and what does it measure?',opts:['Equity Price Score — the fair value of a stock','Earnings Per Share — a company\'s profit divided by shares outstanding','Exchange Price Standard — the official market price','Estimated Profit Size — an analyst\'s forecast'],ans:1,fb:"Correct! EPS (Earnings Per Share) = company's net profit ÷ total shares outstanding. It tells you how much profit each share of stock is entitled to."}},
+    {t:'The P/E Ratio',sub:'The most commonly used valuation metric',content:`<h4>What is P/E?</h4><p>Price-to-Earnings ratio = share price ÷ earnings per share. It tells you how much investors are willing to pay for each £1 of earnings. A P/E of 20 means investors pay £20 for every £1 of profit.</p><h4>High vs low P/E</h4><ul><li><b>High P/E (30+)</b> — investors expect high growth. Common in tech. More expensive.</li><li><b>Low P/E (10–15)</b> — investors expect slow/no growth. Common in utilities/banks.</li></ul><h4>Limitations</h4><p>P/E doesn't work for companies with no earnings (like many tech startups). Always compare P/E to sector averages — a P/E of 25 is cheap for tech but expensive for utilities.</p><h4>Forward P/E</h4><p>Uses expected future earnings rather than past earnings. More forward-looking and often lower.</p>`,quiz:{q:'If a stock trades at £100 and has EPS of £5, what is the P/E ratio?',opts:['5','10','20','500'],ans:2,fb:'Correct! P/E = share price ÷ EPS = £100 ÷ £5 = 20. The stock trades at 20 times its annual earnings.'}},
+    {t:'Revenue, Profit & Margins',sub:'Understanding the income statement',content:`<h4>The income statement hierarchy</h4><ul><li><b>Revenue</b> — total sales ("the top line")</li><li>Minus Cost of Goods Sold = <b>Gross Profit</b></li><li>Minus Operating expenses = <b>Operating Profit (EBIT)</b></li><li>Minus interest, taxes = <b>Net Profit ("the bottom line")</b></li></ul><h4>Profit margins</h4><ul><li><b>Gross margin</b> = Gross profit ÷ Revenue. Software companies often have 70%+ margins. Supermarkets might have 25%.</li><li><b>Net margin</b> = Net profit ÷ Revenue. A 20%+ net margin is excellent.</li></ul><h4>What to look for</h4><p>Consistent revenue growth + expanding margins = excellent business. Falling margins despite revenue growth = rising costs eating profits. Warning sign.</p>`,quiz:{q:'A company with £1 billion revenue and £200 million net profit has what net profit margin?',opts:['5%','20%','50%','200%'],ans:1,fb:'Correct! Net margin = Net profit ÷ Revenue = £200M ÷ £1000M = 20%. This is a healthy profit margin.'}},
+    {t:'Debt and Balance Sheet Basics',sub:'Assessing financial health',content:`<h4>The balance sheet equation</h4><p>Assets = Liabilities + Shareholders' Equity. Assets are what the company owns. Liabilities are what it owes. Equity is what belongs to shareholders.</p><h4>Key debt metrics</h4><ul><li><b>Debt-to-Equity ratio</b> — total debt ÷ equity. Under 1.0 is generally safe.</li><li><b>Current ratio</b> — current assets ÷ current liabilities. Over 1.5 = company can pay short-term bills easily.</li><li><b>Net debt</b> — total debt minus cash. Negative net debt = company has more cash than debt.</li></ul><h4>Red flags</h4><p>High and growing debt in a rising interest rate environment is dangerous. Look for companies with more cash than debt if possible.</p>`,quiz:{q:'What does a Debt-to-Equity ratio of 0.5 indicate?',opts:["The company's debt equals half of shareholders' equity — relatively low leverage","The company is bankrupt","The company has twice as much debt as equity","The company has no assets"],ans:0,fb:"Correct! A D/E ratio of 0.5 means the company's debt is half its equity value — relatively conservative leverage that most analysts consider healthy."}},
+    {t:'Reading Earnings Reports',sub:'Quarterly results and what they mean',content:`<h4>What is an earnings report?</h4><p>Every quarter, public companies release results showing revenue, profit, and guidance. These reports often cause the largest single-day price moves.</p><h4>Beat vs miss</h4><ul><li><b>Beat</b> — actual results better than analyst estimates → stock usually rises</li><li><b>Miss</b> — results worse than estimates → stock usually falls</li><li><b>In-line</b> — meets expectations → stock often drifts</li></ul><h4>Guidance matters more</h4><p>A company can beat current earnings but if it guides lower for next quarter, the stock will fall. The market is always forward-looking.</p><h4>Sell the news</h4><p>Sometimes stocks fall even on good earnings because investors had already priced in good results ("buy the rumour, sell the news").</p>`,quiz:{q:'If a company beats earnings expectations but guides lower for next quarter, what usually happens?',opts:['Stock rises because earnings beat','Stock falls because future guidance is more important to investors','Stock stays unchanged','The company gets delisted'],ans:1,fb:"Correct! Guidance (what management expects in the future) is often more important to the stock price than current quarter results. Weak guidance typically causes a stock to fall even on a current earnings beat."}},
+    {t:'Competitive Advantages (Moats)',sub:'Why some companies dominate forever',content:`<h4>What is a moat?</h4><p>Warren Buffett coined the term "economic moat" — a durable competitive advantage that protects a company from competition, like a moat protects a castle.</p><h4>Types of moats</h4><ul><li><b>Brand power</b> — Apple, Nike, Coca-Cola. People pay premium for the brand.</li><li><b>Network effects</b> — Facebook, Visa. More users = more valuable for everyone.</li><li><b>Switching costs</b> — Salesforce, Microsoft Office. Painful to switch to a competitor.</li><li><b>Cost advantages</b> — Amazon, Walmart. Economies of scale enable lower prices.</li><li><b>Regulatory protection</b> — utilities, patents in pharma.</li></ul><h4>Why moats matter</h4><p>Companies with wide moats can sustain profits over decades. Companies without moats see profits eroded by competition.</p>`,quiz:{q:'Which of the following is an example of a "network effect" moat?',opts:['A supermarket having lower prices due to scale','A social media platform becoming more valuable as more people join it','A pharmaceutical company with 20-year patents','A brand that charges premium prices'],ans:1,fb:'Correct! Network effects occur when a product becomes more valuable as more people use it. Social media platforms, payment networks like Visa, and marketplaces all benefit from this moat.'}},
+    {t:'Valuation Methods',sub:'How to determine if a stock is cheap or expensive',content:`<h4>1. P/E Ratio</h4><p>Already covered — price relative to earnings. Fast and simple but has limitations.</p><h4>2. Price-to-Sales (P/S)</h4><p>Useful when companies have no earnings yet. P/S = market cap ÷ annual revenue. Under 2 is often considered value.</p><h4>3. Price-to-Book (P/B)</h4><p>Market cap ÷ book value (assets minus liabilities). Under 1 means you're buying assets cheaper than their accounting value.</p><h4>4. DCF (Discounted Cash Flow)</h4><p>Projects all future cash flows and discounts them to today's value. Most theoretically sound but requires many assumptions.</p><h4>5. Comparable company analysis</h4><p>Compare P/E, P/S, EV/EBITDA to similar companies in the same sector. If stock A trades at P/E 10 vs sector average 20, it may be undervalued.</p>`,quiz:{q:'When is the Price-to-Sales (P/S) ratio most useful?',opts:["When a company pays large dividends","When evaluating companies with no earnings yet","When comparing companies in different countries","When calculating quarterly earnings"],ans:1,fb:'Correct! P/S ratio is most useful for growth companies that have no profits yet (common in early-stage tech). You can still compare valuation using revenue when there\'s no earnings to divide by.'}}
+  ]},
+  {title:'Chapter 6: Portfolio Building',ico:'🚀',color:'#00e5a0',lessons:[
+    {t:'Building Your First Portfolio',sub:'A practical beginner strategy',content:`<h4>Start with a plan</h4><p>Before buying anything: What is your goal? What is your time horizon? What can you afford to lose without it affecting your life?</p><h4>Simple beginner allocation</h4><ul><li><b>40% — Core ETFs</b> (SPY, QQQ) — instant diversification</li><li><b>30% — Large-cap blue chips</b> — Apple, Microsoft, etc.</li><li><b>20% — Sector bets</b> — areas you understand well</li><li><b>10% — Speculative</b> — higher risk/reward plays</li></ul><h4>Dollar-cost averaging (DCA)</h4><p>Invest a fixed amount every month regardless of market conditions. Over time, this averages out your entry price and removes the stress of timing.</p>`,quiz:{q:'What is dollar-cost averaging (DCA)?',opts:['Buying only when prices fall','Investing a fixed amount at regular intervals regardless of price','Converting dollars to other currencies for better rates','Averaging the price of multiple currencies'],ans:1,fb:'Correct! Dollar-cost averaging (DCA) means investing a fixed amount at regular intervals (e.g. £200/month). This reduces the impact of volatility and removes the need to time the market.'}},
+    {t:'Rebalancing Your Portfolio',sub:'Keeping your allocations on track',content:`<h4>What is rebalancing?</h4><p>Over time, winning positions grow and become a larger percentage of your portfolio than intended. Rebalancing means selling some winners and buying more of the underperforming assets to restore your target allocation.</p><h4>Why rebalance?</h4><p>If tech stocks triple and become 70% of your portfolio, you're now much more exposed to a tech crash than intended. Rebalancing manages this drift.</p><h4>How often?</h4><ul><li><b>Time-based</b> — quarterly or annually</li><li><b>Threshold-based</b> — when any position drifts more than 5% from target</li></ul><h4>Tax consideration</h4><p>Selling winners triggers capital gains tax. In tax-advantaged accounts (ISA, pension), rebalancing is tax-free.</p>`,quiz:{q:'What is the main purpose of portfolio rebalancing?',opts:['To maximise returns by selling all losers','To restore your target asset allocation after market movements have changed it','To move all money into the best-performing asset','To reduce the number of holdings'],ans:1,fb:'Correct! Rebalancing restores your intended portfolio allocation after market movements have caused some assets to grow much larger or smaller than planned.'}},
+    {t:'Tax-Efficient Investing',sub:'Keeping more of what you earn',content:`<h4>Tax wrappers (UK)</h4><ul><li><b>ISA (Individual Savings Account)</b> — invest up to £20,000/year tax-free. No capital gains or income tax ever.</li><li><b>SIPP (pension)</b> — get tax relief on contributions equal to your income tax rate. Money grows tax-free.</li></ul><h4>Capital Gains Tax (CGT)</h4><p>In the UK, profits from selling investments above your annual CGT allowance are taxed. Using an ISA avoids this entirely.</p><h4>Dividend tax</h4><p>Dividends received outside an ISA are taxed above a certain threshold. Inside an ISA, dividends are tax-free.</p><h4>The simple rule</h4><p>Always fill your ISA allowance before investing in a standard brokerage account. The tax savings compound over decades.</p>`,quiz:{q:'What is the annual ISA allowance in the UK?',opts:['£5,000','£10,000','£20,000','£50,000'],ans:2,fb:'Correct! The UK ISA allowance is £20,000 per tax year (as of 2024). Any gains, dividends, or income within an ISA are completely tax-free.'}},
+    {t:'Dividend Investing',sub:'Building passive income from stocks',content:`<h4>What is dividend investing?</h4><p>Some companies distribute a portion of profits to shareholders as regular cash payments (dividends). Dividend investors build portfolios specifically for this income stream.</p><h4>Key metrics</h4><ul><li><b>Dividend yield</b> = annual dividend ÷ share price × 100. E.g. 4% yield means £4 per year per £100 invested.</li><li><b>Payout ratio</b> = dividends ÷ earnings. Under 70% is sustainable.</li><li><b>Dividend growth rate</b> — companies that grow dividends consistently (Dividend Aristocrats) are prized.</li></ul><h4>Dividend Reinvestment (DRIP)</h4><p>Automatically reinvesting dividends to buy more shares. Over 20+ years, DRIP accounts for a huge portion of total returns through compounding.</p>`,quiz:{q:'A stock trades at £50 and pays an annual dividend of £2.50. What is the dividend yield?',opts:['2%','5%','10%','25%'],ans:1,fb:'Correct! Dividend yield = annual dividend ÷ share price = £2.50 ÷ £50 = 5%.'}},
+    {t:'Growth vs Value Investing',sub:'Two different philosophies',content:`<h4>Growth Investing</h4><p>Focus on companies expected to grow revenues and earnings fast — often 20–50% per year. These stocks often have high P/E ratios because investors pay for future growth. Examples: early Amazon, Tesla, Nvidia.</p><h4>Value Investing</h4><p>Find companies trading below their intrinsic value — stocks the market has overlooked or unfairly punished. Buy them cheap and wait for the market to recognise their worth. Warren Buffett's approach.</p><h4>Which is better?</h4><p>Over long periods, both approaches have produced exceptional returns. Value tends to outperform in recessions. Growth tends to outperform in bull markets. Many investors blend both.</p>`,quiz:{q:'Warren Buffett is most associated with which investing style?',opts:['Day trading','Growth investing','Value investing','ETF investing only'],ans:2,fb:"Correct! Warren Buffett is the world's most famous value investor — he looks for great businesses trading at fair or cheap prices and holds them for the long term."}},
+    {t:'The Long Game — Time & Compounding',sub:'Why time in the market beats timing the market',content:`<h4>The power of compound interest</h4><p>Compounding means earning returns on your returns. £10,000 at 10%/year grows to: £25,937 after 10 years, £67,275 after 20 years, £174,494 after 30 years. The growth accelerates over time.</p><h4>Time vs timing</h4><p>Studies consistently show that missing just the 10 best market days in a decade cuts returns by more than half. Those best days often come immediately after the worst days — when panic is highest.</p><h4>Stay invested</h4><p>"Time in the market beats timing the market" — a phrase backed by decades of data. The biggest risk for most investors isn't volatility, it's not investing at all.</p><h4>Start early</h4><p>£200/month from age 20 grows to more than £200/month from age 30, even if the 30-year-old invests more per month. Starting early is the single biggest advantage you can give yourself.</p>`,quiz:{q:'£5,000 invested at 8% annual return with reinvestment. Approximately how much will it be worth after 30 years?',opts:['£10,000','£25,000','£50,000','£100,000'],ans:2,fb:'Good estimate! At 8% compounded annually, £5,000 grows to about £50,313 after 30 years. This demonstrates the incredible power of long-term compounding.'}},
+    {t:'Choosing a Broker',sub:'Where and how to start investing',content:`<h4>Types of brokers</h4><ul><li><b>Full-service brokers</b> — provide advice and management. High fees. Good for large portfolios.</li><li><b>Discount/online brokers</b> — you make your own decisions. Low or zero commission. Best for most people.</li></ul><h4>What to look for</h4><ul><li><b>Regulation</b> — must be FCA regulated (UK)</li><li><b>Fees</b> — trading commission, FX fees, platform fees</li><li><b>Account types</b> — offers ISA, SIPP, general investment account</li><li><b>Asset range</b> — UK stocks, US stocks, ETFs, funds</li></ul><h4>Popular UK platforms</h4><p>Hargreaves Lansdown, AJ Bell, Freetrade, Trading 212, Interactive Brokers. Compare fees carefully — they compound significantly over time.</p>`,quiz:{q:'What does FCA regulated mean for a UK broker?',opts:["It means they're the cheapest broker available","It means they're authorised and regulated by the Financial Conduct Authority, providing regulatory protection","It means they only trade in US stocks","It means they charge no fees"],ans:1,fb:"Correct! FCA (Financial Conduct Authority) regulation means the broker is authorised and overseen by the UK's financial regulator. This provides important protections including compensation if the firm fails."}}
+  ]}
+];
+
+let lessonsRead=new Set();
+function renderLearn(){
+  const totalLessons=CHAPTERS.reduce((a,c)=>a+c.lessons.length,0);
+  document.getElementById('prog-lbl').textContent=`${lessonsRead.size} of ${totalLessons} lessons completed`;
+  document.getElementById('prog-fill').style.width=`${(lessonsRead.size/totalLessons)*100}%`;
+  let html='';
+  CHAPTERS.forEach((ch,ci)=>{
+    const done=ch.lessons.filter((_,li)=>lessonsRead.has(`${ci}-${li}`)).length;
+    html+=`<div style="background:linear-gradient(135deg,${ch.color}22,${ch.color}11);border:1px solid ${ch.color}33;border-radius:16px;padding:14px 15px;margin-bottom:4px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:20px">${ch.ico}</span>
+        <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tx)">${ch.title}</div>
+        <div style="font-size:11px;color:var(--tx3)">${done}/${ch.lessons.length} completed</div></div>
+      </div>
+      <div class="prog-bar" style="margin-bottom:10px"><div class="prog-fill" style="width:${(done/ch.lessons.length)*100}%;background:${ch.color}"></div></div>
+      <div style="display:flex;flex-direction:column;gap:7px">`;
+    ch.lessons.forEach((l,li)=>{
+      const id=`${ci}-${li}`;const done2=lessonsRead.has(id);
+      html+=`<div class="lesscard" id="lc-${id}">
+        <div class="lesshd" onclick="toggleLesson('${id}',${ci},${li})">
+          <div class="lessico" style="background:${done2?'var(--grn2)':'var(--ac2)'}">${done2?'✅':l.t[0]}</div>
+          <div style="flex:1"><div class="lesstit">${l.t}</div><div class="lesssub">${l.sub}</div></div>
+          <span id="la-${id}" style="color:var(--tx3);font-size:16px;transition:transform .2s">›</span>
+        </div>
+        <div class="lessbdy" id="lb-${id}">${l.content}${l.quiz?renderQuiz(id,l.quiz):''}</div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('lessons').innerHTML=html;
+}
+
+function renderQuiz(id,q){
+  return `<div class="quiz-wrap" id="qw-${id}">
+    <div class="quiz-q">❓ ${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz('${id}',${i},${q.ans},'${escH(q.fb)}')">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="qf-${id}"></div>
+  </div>`;
+}
+function answerQuiz(id,chosen,correct,fb){
+  const opts=document.querySelectorAll(`#qw-${id} .quiz-opt`);
+  const fbEl=document.getElementById(`qf-${id}`);
+  opts.forEach((el,i)=>{el.disabled=true;if(i===correct)el.classList.add('correct');else if(i===chosen&&chosen!==correct)el.classList.add('wrong');});
+  fbEl.textContent=chosen===correct?'✅ '+fb:'❌ Not quite. The correct answer is highlighted. '+fb;
+  fbEl.style.cssText=`background:${chosen===correct?'var(--grn2)':'var(--red2)'};color:${chosen===correct?'var(--grn)':'var(--red)'}`;
+}
+function toggleLesson(id,ci,li){
+  const bdy=document.getElementById(`lb-${id}`);const arr=document.getElementById(`la-${id}`);
+  const open=bdy.classList.toggle('open');
+  arr.style.transform=open?'rotate(90deg)':'';
+  if(open&&!lessonsRead.has(id)){lessonsRead.add(id);setTimeout(()=>{renderLearn();document.getElementById(`lb-${id}`)?.classList.add('open');document.getElementById(`la-${id}`)&&(document.getElementById(`la-${id}`).style.transform='rotate(90deg)');},50);}
+}
+
+// ═══════════════════ SETTINGS ═══════════════════
+let profAv='👤';
+const AV_OPTIONS=['👤','🦁','🐯','🦊','🐨','🦅','🤖','👨‍💼','👩‍💼','🧑‍🚀'];
+function renderSettings(){
+  const av=profAv.startsWith('data:')?`<img src="${profAv}" alt=""/>`:`<span style="font-size:30px">${profAv}</span>`;
+  document.getElementById('profcard').innerHTML=`
+    <div class="pawrap" id="av-wrap"><div class="pav" id="pavdiv">${av}</div><div class="pedit">✏️</div></div>
+    <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-top:4px">${loggedInUser||'Alfmas26'}</div>
+    <div style="font-size:12px;color:var(--tx2);margin-top:2px">Premium Member</div>
+    <div style="display:inline-flex;align-items:center;gap:5px;background:var(--grn2);border:1px solid rgba(0,229,160,.3);border-radius:100px;padding:4px 12px;font-size:11px;color:var(--grn);margin-top:10px">✓ Signed In</div>
+    <div style="margin-top:10px;font-size:12px;color:var(--tx3)">Tap to change avatar</div>`;
+  document.getElementById('av-wrap').addEventListener('click',openAvPicker);
+}
+function openAvPicker(){
+  document.getElementById('avpicker').innerHTML=AV_OPTIONS.map((a,i)=>`<div class="avopt${a===profAv?' sel':''}" onclick="pickAv('${a}')">${a}</div>`).join('');
+  document.getElementById('avmod').classList.add('open');
+}
+function pickAv(a){profAv=a;document.getElementById('avmod').classList.remove('open');renderSettings();toast('info','Avatar Updated','Profile picture changed!');}
+document.getElementById('avmod').addEventListener('click',e=>{if(e.target===document.getElementById('avmod'))document.getElementById('avmod').classList.remove('open');});
+
+function mkTog(id,cb){document.getElementById(id).addEventListener('click',function(){const on=this.classList.contains('on');this.classList.toggle('on',!on);this.classList.toggle('off',on);if(cb)cb(!on);});}
+mkTog('tog-lt',on=>{on?document.documentElement.setAttribute('data-lt',''):document.documentElement.removeAttribute('data-lt');});
+mkTog('tog-al',on=>{nCfg.alerts=on;toast('info',`Price Alerts ${on?'On':'Off'}`,on?'Enabled':'Disabled');});
+mkTog('tog-si',on=>{nCfg.signals=on;toast('info',`Signal Alerts ${on?'On':'Off'}`,on?'Enabled':'Disabled');});
+let liveOn=true,liveTimer=null;
+mkTog('tog-lv',on=>{liveOn=on;if(!on){clearInterval(liveTimer);liveTimer=null;toast('info','Live Feed Paused','');}else{liveTimer=setInterval(liveUpdate,1300);toast('info','Live Feed Resumed','');}});
+function setAccent(v,el){document.querySelectorAll('.swt').forEach(s=>{s.classList.remove('act');s.textContent='';});el.classList.add('act');el.textContent='✓';document.documentElement.removeAttribute('data-ac');if(v)document.documentElement.setAttribute('data-ac',v);}
+
+// ═══════════════════ NAV ═══════════════════
+function switchPg(pg){
+  activePg=pg;
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  document.getElementById('pg-'+pg).classList.add('act');
+  const nb=document.querySelector(`.ni[data-p="${pg}"]`);if(nb)nb.classList.add('act');
+  // Show/hide float voice
+  const fvEl=document.getElementById('fv');
+  fvEl.style.display=(pg==='ai'&&chatFullscreen)?'none':'flex';
+  if(pg==='market'){visStart=0;renderMarket();}
+  if(pg==='watch')renderWatch();
+  if(pg==='ai'){renderChat();setTimeout(()=>{const e=document.getElementById('chatscr');if(e)e.scrollTop=e.scrollHeight;},80);}
+  if(pg==='trade')renderTrade();
+  if(pg==='learn')renderLearn();
+  if(pg==='settings')renderSettings();
+}
+document.querySelectorAll('.ni').forEach(b=>b.addEventListener('click',()=>switchPg(b.dataset.p)));
+
+// ═══════════════════ LIVE UPDATES ═══════════════════
+const SYMS_ARR=Object.keys;
+function liveUpdate(){
+  const syms=Object.keys(STOCKS);
+  for(let i=0;i<8;i++){
+    const sym=syms[Math.floor(Math.random()*syms.length)];
+    const s=STOCKS[sym];if(!s)continue;
+    const prev=s.signal;
+    const vol=s.price*.003;
+    const move=(Math.random()-.49)*vol;
+    s.price=+Math.max(s.price+move,.01).toFixed(2);
+    s.change=+(s.price-s.open).toFixed(2);
+    s.pct=+((s.change/s.open)*100).toFixed(2);
+    s.rsi=+Math.max(10,Math.min(90,s.rsi+(Math.random()-.5)*1.5)).toFixed(1);
+    s.macd=+(s.macd+(Math.random()-.5)*.25).toFixed(2);
+    s.signal=s.rsi>70?'Sell':s.rsi<35?'Buy':s.macd>0?'Buy':'Hold';
+    const lc=s.candles[s.candles.length-1];
+    s.candles[s.candles.length-1]={...lc,c:s.price,h:Math.max(lc.h,s.price),l:Math.min(lc.l,s.price)};
+    if(nCfg.signals&&s.signal!==prev&&Math.random()>.72)toast(s.signal==='Buy'?'buy':s.signal==='Sell'?'sell':'info',`${sym}: ${s.signal}`,`${s.conf}% confidence · ${fmtC(s.price)}`);
+    if(nCfg.alerts&&Math.abs(s.pct)>3&&Math.random()>.82)toast(s.pct>0?'buy':'sell',`${sym} ${s.pct>0?'▲':'▼'} ${Math.abs(s.pct).toFixed(2)}%`,fmtC(s.price));
+  }
+  renderTicker();
+  if(activePg==='market')renderMarket();
+  if(activePg==='watch')renderWatch();
+  if(activePg==='trade')renderTrade();
+  if(activePg==='detail'){
+    const s=STOCKS[selSym];if(!s)return;
+    const dp=document.getElementById('det-price');const dc=document.getElementById('det-chg');
+    if(dp)dp.textContent=fmtC(s.price);
+    if(dc){dc.textContent=fch(s.change,s.pct);dc.style.color=gc(s.pct>=0);}
+  }
+}
+
+// ═══════════════════ VOICE ═══════════════════
+// Microphone fix: use proper permissions check before starting
+let recog=null,voiceOn=false;
+function startVoice(){
+  // Check if browser supports it
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('info','Voice Unavailable','Please use Chrome or Safari on mobile');return;}
+  if(voiceOn)return;
+
+  // Request mic permission explicitly first
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+      // Stop the stream immediately — we just needed the permission grant
+      stream.getTracks().forEach(t=>t.stop());
+      beginRecognition();
+    }).catch(err=>{
+      toast('info','Microphone Access','Please allow microphone access in your browser settings, then try again.');
+    });
+  } else {
+    // Older browsers — just try directly
+    beginRecognition();
+  }
+}
+function beginRecognition(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  voiceOn=true;
+  document.getElementById('vo').classList.add('open');
+  document.getElementById('vstx').textContent='Listening…';document.getElementById('vttx').textContent='';
+  document.getElementById('fv').classList.add('lis');document.getElementById('fv-btn').textContent='⏹️';
+  recog=new SR();recog.lang='en-GB';recog.continuous=false;recog.interimResults=true;recog.maxAlternatives=1;
+  recog.onresult=e=>{const t=Array.from(e.results).map(r=>r[0].transcript).join('');document.getElementById('vttx').textContent=t;if(e.results[e.results.length-1].isFinal){document.getElementById('vstx').textContent='Got it! Processing…';endVoice(t);}};
+  recog.onerror=e=>{
+    const msg=e.error==='not-allowed'?'Tap here to allow mic access in browser settings':e.error==='network'?'Network error — check connection':e.error==='no-speech'?'No speech detected — try again':'Recognition error: '+e.error;
+    document.getElementById('vstx').textContent=msg;setTimeout(()=>endVoice(null),2000);
+  };
+  recog.onend=()=>{const t=document.getElementById('vttx').textContent;if(voiceOn&&t&&document.getElementById('vstx').textContent!=='Got it! Processing…')endVoice(t);else if(voiceOn&&!t)endVoice(null);};
+  try{recog.start();}catch(e){voiceOn=false;document.getElementById('vo').classList.remove('open');}
+}
+async function endVoice(text){
+  voiceOn=false;if(recog){try{recog.abort();}catch(e){}recog=null;}
+  document.getElementById('fv').classList.remove('lis');document.getElementById('fv-btn').textContent='🎙️';document.getElementById('vo').classList.remove('open');
+  if(text?.trim()){
+    switchPg('ai');await new Promise(r=>setTimeout(r,150));
+    await sendChat(text.trim());
+    const last=[...chatLog].reverse().find(m=>m.r==='ai');
+    if(last&&window.speechSynthesis){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(last.t.replace(/<[^>]+>/g,'').slice(0,400));u.rate=1.0;const vs=window.speechSynthesis.getVoices();const eng=vs.find(v=>v.lang.startsWith('en-GB'))||vs.find(v=>v.lang.startsWith('en'));if(eng)u.voice=eng;window.speechSynthesis.speak(u);}
+  }
+}
+document.getElementById('vcx').addEventListener('click',()=>endVoice(null));
+document.getElementById('fv-btn').addEventListener('click',startVoice);
+document.getElementById('vcbtn').addEventListener('click',startVoice);
+
+// ═══════════════════ MISC ═══════════════════
+document.getElementById('nbtn').addEventListener('click',()=>{const b=Object.values(STOCKS).filter(s=>s.signal==='Buy').length;toast('info','Market Snapshot',`${b} Buy signals · ${Object.keys(STOCKS).length.toLocaleString()} stocks`);});
+
+// ═══════════════════ BOOT ═══════════════════
+document.getElementById('app').style.display='none';
+document.getElementById('fv').style.display='none';
+buildStocks();
+renderTicker();
+renderMarket();
+liveTimer=setInterval(liveUpdate,1300);
+// ═══════════════════ PWA: SERVICE WORKER + INSTALL PROMPT ═══════════════════
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(reg => {
+        console.log('[PWA] Service Worker registered, scope:', reg.scope);
+        // Check for updates every 60 seconds
+        setInterval(() => reg.update(), 60000);
+      })
+      .catch(err => console.warn('[PWA] SW registration failed:', err));
+  });
+}
+
+// ── A2HS (Add to Home Screen) install prompt ─────────────────────────────────
+let deferredPrompt = null;
+let installBanner = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();          // Stop default mini-infobar
+  deferredPrompt = e;
+  showInstallBanner();
+});
+
+function showInstallBanner() {
+  if (installBanner) return;   // Already showing
+  installBanner = document.createElement('div');
+  installBanner.id = 'pwa-banner';
+  installBanner.innerHTML = `
+    <div style="
+      position:fixed;bottom:calc(var(--nh,62px) + 16px);left:50%;transform:translateX(-50%);
+      background:linear-gradient(135deg,#1a2540,#0d1f3c);
+      border:1px solid rgba(79,142,255,.4);border-radius:16px;
+      padding:12px 16px;display:flex;align-items:center;gap:12px;
+      box-shadow:0 8px 32px rgba(0,0,0,.6);z-index:9998;
+      font-family:'DM Sans',sans-serif;color:#eef2ff;
+      max-width:340px;width:calc(100% - 32px);
+      animation:nsl .4s ease;
+    ">
+      <img src="data:image/png;base64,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" width="40" height="40" style="border-radius:10px;flex-shrink:0"/>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13.5px;font-weight:700;font-family:'Syne',sans-serif">Install StockPilot</div>
+        <div style="font-size:11px;color:#8a9bc4;margin-top:2px">Add to home screen for the full app experience</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0">
+        <button onclick="installApp()" style="
+          padding:7px 14px;border-radius:9px;background:#4f8eff;border:none;
+          color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;
+        ">Install</button>
+        <button onclick="dismissBanner()" style="
+          padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.08);border:none;
+          color:#8a9bc4;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;
+        ">✕</button>
+      </div>
+    </div>`;
+  document.body.appendChild(installBanner);
+}
+
+async function installApp() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log('[PWA] Install outcome:', outcome);
+  deferredPrompt = null;
+  dismissBanner();
+  if (outcome === 'accepted') {
+    toast('buy', 'StockPilot Installed! 🎉', 'App added to your home screen');
+  }
+}
+
+function dismissBanner() {
+  if (installBanner) { installBanner.remove(); installBanner = null; }
+  // Don't show again for 7 days
+  localStorage.setItem('pwa-banner-dismissed', Date.now());
+}
+
+// Hide banner if already installed
+window.addEventListener('appinstalled', () => {
+  console.log('[PWA] App installed successfully');
+  dismissBanner();
+  toast('buy', 'StockPilot Installed! 🎉', 'Find it on your home screen');
+});
+
+// Don't show banner if dismissed recently
+window.addEventListener('load', () => {
+  const dismissed = localStorage.getItem('pwa-banner-dismissed');
+  if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) {
+    deferredPrompt = null; // Suppress banner
+  }
+});
+
+// ── iOS Safari "Add to Home Screen" hint (iOS doesn't fire beforeinstallprompt)
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+}
+function isInStandaloneMode() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+}
+window.addEventListener('load', () => {
+  if (isIOS() && !isInStandaloneMode()) {
+    const dismissed = localStorage.getItem('ios-hint-dismissed');
+    if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
+    setTimeout(() => {
+      const hint = document.createElement('div');
+      hint.innerHTML = `
+        <div style="
+          position:fixed;bottom:calc(var(--nh,62px) + 16px);left:50%;transform:translateX(-50%);
+          background:linear-gradient(135deg,#1a2540,#0d1f3c);
+          border:1px solid rgba(79,142,255,.4);border-radius:16px;
+          padding:14px 16px;box-shadow:0 8px 32px rgba(0,0,0,.6);
+          z-index:9998;font-family:'DM Sans',sans-serif;color:#eef2ff;
+          max-width:320px;width:calc(100% - 32px);text-align:center;
+          animation:nsl .4s ease;
+        ">
+          <div style="font-size:13.5px;font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px">📲 Install StockPilot</div>
+          <div style="font-size:12px;color:#8a9bc4;line-height:1.5">
+            Tap <b style="color:#eef2ff">Share</b> <span style="font-size:16px">⬆️</span> then
+            <b style="color:#eef2ff">"Add to Home Screen"</b>
+          </div>
+          <button onclick="this.closest('div').parentElement.remove();localStorage.setItem('ios-hint-dismissed',Date.now())"
+            style="margin-top:10px;padding:7px 20px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#8a9bc4;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif">
+            Got it
+          </button>
+        </div>`;
+      document.body.appendChild(hint);
+    }, 3000);
+  }
+});
+// ═══════════════════════════════════════════════════════════════════════════════
+
+</script>
+</body>
+</html>
